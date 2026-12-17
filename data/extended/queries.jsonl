@@ -1,0 +1,100 @@
+{"id": "q056e6b1c", "text": "почему поиск делит интервал пополам", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "длинный", "group": "0", "split": "development"}
+{"id": "q0ff39ac5", "text": "поиск перебором", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "синоним", "group": "0", "split": "development"}
+{"id": "q662695d9", "text": "стеки", "category": "Алгоритмы", "difficulty": "средний", "query_type": "число", "group": "1", "split": "development"}
+{"id": "qaec93b16", "text": "очередь", "category": "Алгоритмы", "difficulty": "средний", "query_type": "короткий", "group": "1", "split": "development"}
+{"id": "q259a22b0", "text": "обойти граф в ширину", "category": "Алгоритмы", "difficulty": "средний", "query_type": "глагол", "group": "2", "split": "development"}
+{"id": "qc539d116", "text": "обхода в глубину", "category": "Алгоритмы", "difficulty": "средний", "query_type": "падеж", "group": "2", "split": "development"}
+{"id": "q0a6bfcf7", "text": "слияние массивов", "category": "Алгоритмы", "difficulty": "средний", "query_type": "падеж", "group": "3", "split": "test"}
+{"id": "q315349b5", "text": "быстрая сортировкка", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "опечатка", "group": "3", "split": "test"}
+{"id": "qb149afb9", "text": "B-tree", "category": "Базы данных", "difficulty": "простой", "query_type": "дефис", "group": "4", "split": "test"}
+{"id": "q86015f73", "text": "индекс по хешу", "category": "Базы данных", "difficulty": "средний", "query_type": "предлог", "group": "4", "split": "test"}
+{"id": "q610cec29", "text": "SQL-запрос!", "category": "Базы данных", "difficulty": "средний", "query_type": "пунктуация", "group": "5", "split": "development"}
+{"id": "qa429549e", "text": "как соединять таблицы в sql", "category": "Базы данных", "difficulty": "средний", "query_type": "смешанный", "group": "5", "split": "development"}
+{"id": "q740bcff9", "text": "транзакции", "category": "Базы данных", "difficulty": "средний", "query_type": "число", "group": "6", "split": "development"}
+{"id": "q306dd43d", "text": "блокировки строки", "category": "Базы данных", "difficulty": "средний", "query_type": "падеж", "group": "6", "split": "development"}
+{"id": "qe9d7aa0b", "text": "ключ", "category": "Базы данных", "difficulty": "сложный", "query_type": "многозначный", "group": "7", "split": "development"}
+{"id": "q7b1899f9", "text": "ссылочная целостность", "category": "Базы данных", "difficulty": "сложный", "query_type": "синоним", "group": "7", "split": "development"}
+{"id": "q2773977c", "text": "k-means кластеризация", "category": "Машинное обучение", "difficulty": "средний", "query_type": "дефис", "group": "8", "split": "development"}
+{"id": "qa65141c7", "text": "dbscan", "category": "Машинное обучение", "difficulty": "средний", "query_type": "регистр", "group": "8", "split": "development"}
+{"id": "qc01bff94", "text": "линейную регрессию", "category": "Машинное обучение", "difficulty": "средний", "query_type": "падеж", "group": "9", "split": "test"}
+{"id": "qbedf24ab", "text": "регрессия для классификации", "category": "Машинное обучение", "difficulty": "средний", "query_type": "предлог", "group": "9", "split": "test"}
+{"id": "q3c63a649", "text": "почему модель запоминает обучающие примеры и ошибается на новых", "category": "Машинное обучение", "difficulty": "сложный", "query_type": "длинный", "group": "10", "split": "development"}
+{"id": "qa7a10432", "text": "регуляризация", "category": "Машинное обучение", "difficulty": "средний", "query_type": "короткий", "group": "10", "split": "development"}
+{"id": "q604b89c2", "text": "деревья решений", "category": "Машинное обучение", "difficulty": "средний", "query_type": "число", "group": "11", "split": "test"}
+{"id": "q8712d01c", "text": "СЛУЧАЙНЫЙ ЛЕС", "category": "Машинное обучение", "difficulty": "средний", "query_type": "регистр", "group": "11", "split": "test"}
+{"id": "q396826d4", "text": "http/2", "category": "Сети", "difficulty": "средний", "query_type": "технический", "group": "12", "split": "test"}
+{"id": "q1ba3338b", "text": "HTTP/1.1", "category": "Сети", "difficulty": "простой", "query_type": "технический", "group": "12", "split": "test"}
+{"id": "qf544fb30", "text": "TCP", "category": "Сети", "difficulty": "простой", "query_type": "аббревиатура", "group": "13", "split": "development"}
+{"id": "qe9a6f622", "text": "udp пакеты", "category": "Сети", "difficulty": "средний", "query_type": "смешанный", "group": "13", "split": "development"}
+{"id": "q3ddc21b1", "text": "что такое dns и как получить адрес по имени", "category": "Сети", "difficulty": "средний", "query_type": "стоп-слова", "group": "14", "split": "development"}
+{"id": "qa73114ea", "text": "dhcp", "category": "Сети", "difficulty": "средний", "query_type": "аббревиатура", "group": "14", "split": "development"}
+{"id": "q529af874", "text": "маршрутизаторы", "category": "Сети", "difficulty": "средний", "query_type": "число", "group": "15", "split": "development"}
+{"id": "qe9696c8a", "text": "комутатор", "category": "Сети", "difficulty": "сложный", "query_type": "опечатка", "group": "15", "split": "development"}
+{"id": "q2988c59c", "text": "процессы", "category": "Операционные системы", "difficulty": "средний", "query_type": "число", "group": "16", "split": "test"}
+{"id": "q60fd510d", "text": "поток выполнения", "category": "Операционные системы", "difficulty": "сложный", "query_type": "многозначный", "group": "16", "split": "test"}
+{"id": "q4f6a210a", "text": "семафора", "category": "Операционные системы", "difficulty": "средний", "query_type": "падеж", "group": "17", "split": "development"}
+{"id": "q7db2065c", "text": "взаимное исключение", "category": "Операционные системы", "difficulty": "сложный", "query_type": "синоним", "group": "17", "split": "development"}
+{"id": "q7fe4f07b", "text": "виртуальной памяти", "category": "Операционные системы", "difficulty": "средний", "query_type": "падеж", "group": "18", "split": "development"}
+{"id": "q41d563c5", "text": "как выгружаются страницы на диск", "category": "Операционные системы", "difficulty": "средний", "query_type": "глагол", "group": "18", "split": "development"}
+{"id": "q79bc70f0", "text": "планировщик", "category": "Операционные системы", "difficulty": "средний", "query_type": "короткий", "group": "19", "split": "test"}
+{"id": "q2e2ff175", "text": "время для задачи", "category": "Операционные системы", "difficulty": "средний", "query_type": "предлог", "group": "19", "split": "test"}
+{"id": "qdc33aec0", "text": "bm25", "category": "Информационный поиск", "difficulty": "средний", "query_type": "регистр", "group": "20", "split": "development"}
+{"id": "q4b53a291", "text": "TF-IDF", "category": "Информационный поиск", "difficulty": "простой", "query_type": "дефис", "group": "20", "split": "development"}
+{"id": "q316504d5", "text": "обратного индекса", "category": "Информационный поиск", "difficulty": "средний", "query_type": "падеж", "group": "21", "split": "test"}
+{"id": "q40217a2e", "text": "индекс с позициями", "category": "Информационный поиск", "difficulty": "средний", "query_type": "предлог", "group": "21", "split": "test"}
+{"id": "q3dd4db5c", "text": "precision@5", "category": "Информационный поиск", "difficulty": "средний", "query_type": "пунктуация", "group": "22", "split": "development"}
+{"id": "q3f7e1fd9", "text": "полнота поиска", "category": "Информационный поиск", "difficulty": "сложный", "query_type": "синоним", "group": "22", "split": "development"}
+{"id": "qe27efed1", "text": "mrr", "category": "Информационный поиск", "difficulty": "средний", "query_type": "аббревиатура", "group": "23", "split": "test"}
+{"id": "qa5851e38", "text": "nDCG", "category": "Информационный поиск", "difficulty": "простой", "query_type": "точный", "group": "23", "split": "test"}
+{"id": "qfc2b4216", "text": "C++", "category": "Программирование", "difficulty": "простой", "query_type": "технический", "group": "24", "split": "development"}
+{"id": "qe4bc4b10", "text": "C#", "category": "Программирование", "difficulty": "простой", "query_type": "технический", "group": "24", "split": "development"}
+{"id": "q8088ded1", "text": ".NET", "category": "Программирование", "difficulty": "простой", "query_type": "технический", "group": "25", "split": "test"}
+{"id": "qbfd951f2", "text": "python 3.12", "category": "Программирование", "difficulty": "средний", "query_type": "смешанный", "group": "25", "split": "test"}
+{"id": "qaaf00284", "text": "рекурсией", "category": "Программирование", "difficulty": "средний", "query_type": "падеж", "group": "26", "split": "test"}
+{"id": "q1ea6212a", "text": "повторить цикл", "category": "Программирование", "difficulty": "средний", "query_type": "глагол", "group": "26", "split": "test"}
+{"id": "q8d7038f8", "text": "интерфейс", "category": "Программирование", "difficulty": "сложный", "query_type": "многозначный", "group": "27", "split": "development"}
+{"id": "qacc6243b", "text": "наследование классов", "category": "Программирование", "difficulty": "средний", "query_type": "число", "group": "27", "split": "development"}
+{"id": "q10b34932", "text": "Node.js", "category": "Веб", "difficulty": "простой", "query_type": "технический", "group": "28", "split": "development"}
+{"id": "qcec9f373", "text": "rest api", "category": "Веб", "difficulty": "средний", "query_type": "регистр", "group": "28", "split": "development"}
+{"id": "q9f738ce8", "text": "html разметка", "category": "Веб", "difficulty": "средний", "query_type": "смешанный", "group": "29", "split": "test"}
+{"id": "q194e13da", "text": "CSS!", "category": "Веб", "difficulty": "средний", "query_type": "пунктуация", "group": "29", "split": "test"}
+{"id": "q917a4934", "text": "куки", "category": "Веб", "difficulty": "средний", "query_type": "короткий", "group": "30", "split": "development"}
+{"id": "q7e6d951e", "text": "хранилище в браузере", "category": "Веб", "difficulty": "средний", "query_type": "предлог", "group": "30", "split": "development"}
+{"id": "q2a1fdbf5", "text": "прокси", "category": "Веб", "difficulty": "средний", "query_type": "короткий", "group": "31", "split": "test"}
+{"id": "q4b1fbc57", "text": "распределение нагрузки", "category": "Веб", "difficulty": "сложный", "query_type": "синоним", "group": "31", "split": "test"}
+{"id": "q7563df24", "text": "кэш", "category": "Архитектура", "difficulty": "средний", "query_type": "короткий", "group": "32", "split": "development"}
+{"id": "q1e94b9c2", "text": "регистр", "category": "Архитектура", "difficulty": "сложный", "query_type": "многозначный", "group": "32", "split": "development"}
+{"id": "qe305b98b", "text": "конвейера", "category": "Архитектура", "difficulty": "средний", "query_type": "падеж", "group": "33", "split": "development"}
+{"id": "qe775d581", "text": "предсказывать переходы", "category": "Архитектура", "difficulty": "средний", "query_type": "глагол", "group": "33", "split": "development"}
+{"id": "q3b6f9d19", "text": "озу", "category": "Архитектура", "difficulty": "средний", "query_type": "аббревиатура", "group": "34", "split": "development"}
+{"id": "q215a288c", "text": "ПЗУ", "category": "Архитектура", "difficulty": "простой", "query_type": "аббревиатура", "group": "34", "split": "development"}
+{"id": "q67a21b88", "text": "шины данных", "category": "Архитектура", "difficulty": "средний", "query_type": "число", "group": "35", "split": "development"}
+{"id": "q2bb4ce6a", "text": "шина для адресов", "category": "Архитектура", "difficulty": "средний", "query_type": "предлог", "group": "35", "split": "development"}
+{"id": "q1de2453f", "text": "среднее", "category": "Статистика", "difficulty": "средний", "query_type": "короткий", "group": "36", "split": "development"}
+{"id": "qcb79eab2", "text": "медиану", "category": "Статистика", "difficulty": "средний", "query_type": "падеж", "group": "36", "split": "development"}
+{"id": "q1075f1ee", "text": "дисперсия", "category": "Статистика", "difficulty": "средний", "query_type": "точный", "group": "37", "split": "development"}
+{"id": "q0cabf3e1", "text": "стандартного отклонения", "category": "Статистика", "difficulty": "средний", "query_type": "падеж", "group": "37", "split": "development"}
+{"id": "qa0259733", "text": "корреляцыя", "category": "Статистика", "difficulty": "сложный", "query_type": "опечатка", "group": "38", "split": "development"}
+{"id": "q613183e0", "text": "ковариация", "category": "Статистика", "difficulty": "средний", "query_type": "точный", "group": "38", "split": "development"}
+{"id": "qbc0d0a2c", "text": "выборка с возвращением", "category": "Статистика", "difficulty": "средний", "query_type": "предлог", "group": "39", "split": "test"}
+{"id": "q9bd35ab0", "text": "тест перестановок", "category": "Статистика", "difficulty": "средний", "query_type": "число", "group": "39", "split": "test"}
+{"id": "qf82078c6", "text": "нейроны", "category": "ИИ", "difficulty": "средний", "query_type": "число", "group": "40", "split": "development"}
+{"id": "q11823032", "text": "перцептрон", "category": "ИИ", "difficulty": "средний", "query_type": "короткий", "group": "40", "split": "development"}
+{"id": "qef10070c", "text": "градиентного спуска", "category": "ИИ", "difficulty": "средний", "query_type": "падеж", "group": "41", "split": "development"}
+{"id": "qcbfb9bda", "text": "как вычислить градиенты весов нейронной сети", "category": "ИИ", "difficulty": "сложный", "query_type": "длинный", "group": "41", "split": "development"}
+{"id": "q8634e35e", "text": "агент", "category": "ИИ", "difficulty": "сложный", "query_type": "многозначный", "group": "42", "split": "development"}
+{"id": "q4bb82d3a", "text": "политика агента", "category": "ИИ", "difficulty": "сложный", "query_type": "многозначный", "group": "42", "split": "development"}
+{"id": "qbffc1819", "text": "эвристики", "category": "ИИ", "difficulty": "средний", "query_type": "число", "group": "43", "split": "development"}
+{"id": "q1b67f46c", "text": "минимакс", "category": "ИИ", "difficulty": "средний", "query_type": "точный", "group": "43", "split": "development"}
+{"id": "q554a340c", "text": "лемматизации", "category": "Обработка языка", "difficulty": "средний", "query_type": "падеж", "group": "44", "split": "development"}
+{"id": "q1abc1d6b", "text": "стемминг", "category": "Обработка языка", "difficulty": "средний", "query_type": "точный", "group": "44", "split": "development"}
+{"id": "q61d4ec41", "text": "токенизировать текст", "category": "Обработка языка", "difficulty": "средний", "query_type": "глагол", "group": "45", "split": "test"}
+{"id": "qd04acd8d", "text": "где в тексте заканчиваются предложения", "category": "Обработка языка", "difficulty": "средний", "query_type": "стоп-слова", "group": "45", "split": "test"}
+{"id": "q2a3cd6fe", "text": "омонимия", "category": "Обработка языка", "difficulty": "средний", "query_type": "точный", "group": "46", "split": "development"}
+{"id": "q3aaa8769", "text": "близкие по смыслу слова", "category": "Обработка языка", "difficulty": "средний", "query_type": "предлог", "group": "46", "split": "development"}
+{"id": "q90ae6148", "text": "стоп-слова", "category": "Обработка языка", "difficulty": "средний", "query_type": "дефис", "group": "47", "split": "development"}
+{"id": "qb079d100", "text": "словарь частот", "category": "Обработка языка", "difficulty": "средний", "query_type": "число", "group": "47", "split": "development"}
+{"id": "q36098c92", "text": "емкость словаря", "category": "Обработка языка", "difficulty": "средний", "query_type": "регистр", "group": "48", "split": "development"}
+{"id": "q92db9484", "text": "словоформы", "category": "Обработка языка", "difficulty": "средний", "query_type": "число", "group": "48", "split": "development"}
+{"id": "q0de7ccce", "text": "языковая модель", "category": "Обработка языка", "difficulty": "средний", "query_type": "точный", "group": "49", "split": "development"}
+{"id": "qf430708b", "text": "биграммы", "category": "Обработка языка", "difficulty": "средний", "query_type": "число", "group": "49", "split": "development"}

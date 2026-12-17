@@ -1,0 +1,1 @@
+{"checksum": "48a9a91eea0b9418224887cea1365413f4646b55898c374787a3d950fc8caf67", "k": 5, "runs": {"base": {"mask": 0, "k1": 1.5, "b": 0.75}, "preprocessing": {"mask": 11, "k1": 1.5, "b": 0.75}}}

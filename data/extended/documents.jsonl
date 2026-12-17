@@ -1,0 +1,300 @@
+{"id": "056e6b1c-1", "title": "Бинарный поиск", "text": "Логарифмическое число сравнений.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "056e6b1c-2", "title": "Бинарный поиск", "text": "В отсортированном массиве ищут середину и отбрасывают половину.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "056e6b1c-3", "title": "Бинарный поиск", "text": "Бинарный поиск: Делит интервал пополам.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-1", "title": "Линейный поиск", "text": "До n сравнений.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-2", "title": "Линейный поиск", "text": "Можно искать в неотсортированном массиве.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-3", "title": "Линейный поиск", "text": "Линейный поиск: Перебор проверяет элементы по порядку.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-1", "title": "Стек", "text": "Хранение вложенных вызовов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-2", "title": "Стек", "text": "Извлечение идёт с вершины.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-3", "title": "Стек", "text": "Стек: Последним пришёл и первым вышел.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-1", "title": "Очередь", "text": "Порядок обслуживания заявок.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-2", "title": "Очередь", "text": "Добавляют в хвост и берут из головы.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-3", "title": "Очередь", "text": "Очередь: Первым приходит и первым выходит.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-1", "title": "Обход в ширину", "text": "Кратчайшие пути без весов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-2", "title": "Обход в ширину", "text": "Очередь хранит вершины на границе обхода.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-3", "title": "Обход в ширину", "text": "Обход в ширину: Граф посещают по слоям.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-1", "title": "Обход в глубину", "text": "Поиск циклов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-2", "title": "Обход в глубину", "text": "Возврат к развилке через стек.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-3", "title": "Обход в глубину", "text": "Обход в глубину: Углубляется до тупика.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-1", "title": "Сортировка слиянием", "text": "Нужна память под слияние.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-2", "title": "Сортировка слиянием", "text": "Массив делится на две части рекурсивно.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-3", "title": "Сортировка слиянием", "text": "Сортировка слиянием: Объединяет отсортированные массивы.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-1", "title": "Быстрая сортировка", "text": "Худший случай квадратичный.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-2", "title": "Быстрая сортировка", "text": "Выбор опоры влияет на глубину рекурсии.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-3", "title": "Быстрая сортировка", "text": "Быстрая сортировка: Делит элементы относительно опорного.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-1", "title": "B-tree", "text": "Индекс для дисковых страниц.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-2", "title": "B-tree", "text": "Узел содержит несколько ключей и потомков.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-3", "title": "B-tree", "text": "B-tree: Сбалансированное дерево поиска.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-1", "title": "Хеш-индекс", "text": "Не сохраняет порядок ключей.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-2", "title": "Хеш-индекс", "text": "Равенство проверяется после коллизии.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-3", "title": "Хеш-индекс", "text": "Хеш-индекс: Хеш ключа определяет корзину.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-1", "title": "SQL-запрос", "text": "Проекция столбцов.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-2", "title": "SQL-запрос", "text": "WHERE ограничивает результат условием.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-3", "title": "SQL-запрос", "text": "SQL-запрос: SELECT выбирает строки таблицы.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-1", "title": "SQL JOIN", "text": "Связь заказов и клиентов.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-2", "title": "SQL JOIN", "text": "Внутреннее соединение исключает строки без пары.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-3", "title": "SQL JOIN", "text": "SQL JOIN: Соединяет таблицы по условию.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-1", "title": "Транзакция", "text": "Откат через ROLLBACK.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-2", "title": "Транзакция", "text": "COMMIT фиксирует результат.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-3", "title": "Транзакция", "text": "Транзакция: Объединяет несколько изменений.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-1", "title": "Блокировка строк", "text": "Конфликт доступа.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-2", "title": "Блокировка строк", "text": "Обновление может ждать завершения транзакции.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-3", "title": "Блокировка строк", "text": "Блокировка строк: Ограничивает конкурентную запись.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-1", "title": "Первичный ключ", "text": "Уникальность в таблице.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-2", "title": "Первичный ключ", "text": "Не допускает пустого значения.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-3", "title": "Первичный ключ", "text": "Первичный ключ: Однозначно определяет строку.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-1", "title": "Внешний ключ", "text": "Связь с родительской записью.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-2", "title": "Внешний ключ", "text": "Ограничение обеспечивает ссылочную целостность.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-3", "title": "Внешний ключ", "text": "Внешний ключ: Ссылается на ключ связанной таблицы.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-1", "title": "k-means", "text": "Число кластеров задают заранее.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-2", "title": "k-means", "text": "Центры обновляют средними точек.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-3", "title": "k-means", "text": "k-means: Кластеризация по ближайшим центрам.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-1", "title": "DBSCAN", "text": "Обнаружение шума.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-2", "title": "DBSCAN", "text": "Радиус определяет соседей.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-3", "title": "DBSCAN", "text": "DBSCAN: Выделяет плотные группы точек.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-1", "title": "Линейная регрессия", "text": "Линейная зависимость.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-2", "title": "Линейная регрессия", "text": "Коэффициенты подбирают методом наименьших квадратов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-3", "title": "Линейная регрессия", "text": "Линейная регрессия: Прогнозирует число по признакам.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-1", "title": "Логистическая регрессия", "text": "Логарифм отношения шансов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-2", "title": "Логистическая регрессия", "text": "Бинарная классификация объектов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-3", "title": "Логистическая регрессия", "text": "Логистическая регрессия: Вероятность класса через сигмоиду.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "3c63a649-1", "title": "Переобучение", "text": "Проблема обобщения.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "3c63a649-2", "title": "Переобучение", "text": "Ошибка на новых данных растёт при снижении обучающей.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "3c63a649-3", "title": "Переобучение", "text": "Переобучение: Модель запоминает обучающие примеры.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a7a10432-1", "title": "Регуляризация", "text": "Контроль переобучения.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a7a10432-2", "title": "Регуляризация", "text": "Добавка к функции потерь сдерживает рост весов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a7a10432-3", "title": "Регуляризация", "text": "Регуляризация: Штраф ограничивает сложность модели.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "604b89c2-1", "title": "Дерево решений", "text": "Правила ветвления.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "604b89c2-2", "title": "Дерево решений", "text": "Лист выдаёт прогноз.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "604b89c2-3", "title": "Дерево решений", "text": "Дерево решений: Признаки проверяют в узлах.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "8712d01c-1", "title": "Случайный лес", "text": "Случайный набор признаков.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "8712d01c-2", "title": "Случайный лес", "text": "Для обучения берутся подвыборки с возвращением.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "8712d01c-3", "title": "Случайный лес", "text": "Случайный лес: Ансамбль деревьев решений.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "396826d4-1", "title": "HTTP/2", "text": "Сжатие заголовков HPACK.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "396826d4-2", "title": "HTTP/2", "text": "Мультиплексирование запросов уменьшает потребность в соединениях.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "396826d4-3", "title": "HTTP/2", "text": "HTTP/2: Несколько потоков поверх одного соединения.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "1ba3338b-1", "title": "HTTP/1.1", "text": "Текстовая строка запроса.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "1ba3338b-2", "title": "HTTP/1.1", "text": "В конвейере ответы идут по порядку.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "1ba3338b-3", "title": "HTTP/1.1", "text": "HTTP/1.1: Поддерживает постоянные соединения.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "f544fb30-1", "title": "TCP", "text": "Контроль перегрузки.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "f544fb30-2", "title": "TCP", "text": "Потерянные сегменты передаются повторно.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "f544fb30-3", "title": "TCP", "text": "TCP: Надёжная доставка потока байтов.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9a6f622-1", "title": "UDP", "text": "Минимальный транспортный заголовок.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9a6f622-2", "title": "UDP", "text": "Нет встроенного восстановления потерь.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9a6f622-3", "title": "UDP", "text": "UDP: Переносит датаграммы без гарантии доставки.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "3ddc21b1-1", "title": "DNS", "text": "Кэш ответов.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "3ddc21b1-2", "title": "DNS", "text": "Резолвер запрашивает записи у серверов.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "3ddc21b1-3", "title": "DNS", "text": "DNS: Находит адрес по имени домена.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "a73114ea-1", "title": "DHCP", "text": "Передача настроек сети.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "a73114ea-2", "title": "DHCP", "text": "Клиент продлевает аренду адреса.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "a73114ea-3", "title": "DHCP", "text": "DHCP: Автоматически выдаёт адрес узлу.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "529af874-1", "title": "Маршрутизатор", "text": "Шлюз подсети.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "529af874-2", "title": "Маршрутизатор", "text": "Выбирает маршрут по префиксу адреса.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "529af874-3", "title": "Маршрутизатор", "text": "Маршрутизатор: Направляет пакеты между сетями.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9696c8a-1", "title": "Коммутатор", "text": "Канальный уровень.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9696c8a-2", "title": "Коммутатор", "text": "Изучает адреса MAC отправителей.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "e9696c8a-3", "title": "Коммутатор", "text": "Коммутатор: Передаёт кадры между портами.", "category": "Сети", "source": "synthetic", "language": "ru"}
+{"id": "2988c59c-1", "title": "Процесс", "text": "Изоляция памяти.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "2988c59c-2", "title": "Процесс", "text": "Обычно имеет отдельное адресное пространство.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "2988c59c-3", "title": "Процесс", "text": "Процесс: Экземпляр выполняемой программы.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "60fd510d-1", "title": "Поток", "text": "Собственный стек вызовов.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "60fd510d-2", "title": "Поток", "text": "Потоки процесса разделяют память.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "60fd510d-3", "title": "Поток", "text": "Поток: Последовательность выполнения команд.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "4f6a210a-1", "title": "Семафор", "text": "Ограничение параллелизма.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "4f6a210a-2", "title": "Семафор", "text": "Ожидание при исчерпании ресурса.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "4f6a210a-3", "title": "Семафор", "text": "Семафор: Счётчик доступных разрешений.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7db2065c-1", "title": "Мьютекс", "text": "Защита общих данных.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7db2065c-2", "title": "Мьютекс", "text": "Критический участок доступен одному владельцу.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7db2065c-3", "title": "Мьютекс", "text": "Мьютекс: Обеспечивает взаимное исключение.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7fe4f07b-1", "title": "Виртуальная память", "text": "Изоляция процессов.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7fe4f07b-2", "title": "Виртуальная память", "text": "Таблицы страниц хранят соответствия.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "7fe4f07b-3", "title": "Виртуальная память", "text": "Виртуальная память: Отображение виртуальных адресов в физические.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "41d563c5-1", "title": "Подкачка", "text": "Задержка возврата страницы.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "41d563c5-2", "title": "Подкачка", "text": "Освобождает физическую память.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "41d563c5-3", "title": "Подкачка", "text": "Подкачка: Страницы выгружают на диск.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "79bc70f0-1", "title": "Планировщик", "text": "Распределяет процессорное время.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "79bc70f0-2", "title": "Планировщик", "text": "Приоритет влияет на очередь исполнения.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "79bc70f0-3", "title": "Планировщик", "text": "Планировщик: Выбирает следующую задачу.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "2e2ff175-1", "title": "Квант времени", "text": "Циклическое планирование.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "2e2ff175-2", "title": "Квант времени", "text": "После истечения возможна смена потока.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "2e2ff175-3", "title": "Квант времени", "text": "Квант времени: Интервал исполнения задачи.", "category": "Операционные системы", "source": "synthetic", "language": "ru"}
+{"id": "dc33aec0-1", "title": "BM25", "text": "Нормализация длины документа.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "dc33aec0-2", "title": "BM25", "text": "Насыщение вклада частых слов регулируется k1.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "dc33aec0-3", "title": "BM25", "text": "BM25: Ранжирует по частотам терминов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "4b53a291-1", "title": "TF-IDF", "text": "Вектор признаков.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "4b53a291-2", "title": "TF-IDF", "text": "Частота термина умножается на обратную частоту документов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "4b53a291-3", "title": "TF-IDF", "text": "TF-IDF: Вес слова с учётом редкости.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "316504d5-1", "title": "Обратный индекс", "text": "Хранение частот.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "316504d5-2", "title": "Обратный индекс", "text": "Поиску достаточно просмотреть списки слов запроса.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "316504d5-3", "title": "Обратный индекс", "text": "Обратный индекс: Связывает термин со списком документов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "40217a2e-1", "title": "Позиционный индекс", "text": "Учет порядка слов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "40217a2e-2", "title": "Позиционный индекс", "text": "Для поиска фразы проверяют соседство слов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "40217a2e-3", "title": "Позиционный индекс", "text": "Позиционный индекс: Сохраняет позиции терминов.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3dd4db5c-1", "title": "Precision", "text": "Точность поиска.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3dd4db5c-2", "title": "Precision", "text": "В знаменателе размер выдачи.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3dd4db5c-3", "title": "Precision", "text": "Precision: Доля релевантных среди выданных.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3f7e1fd9-1", "title": "Recall", "text": "Оценка охвата поиска.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3f7e1fd9-2", "title": "Recall", "text": "Полнота учитывает пропущенные документы.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "3f7e1fd9-3", "title": "Recall", "text": "Recall: Доля найденных среди релевантных.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "e27efed1-1", "title": "MRR", "text": "Игнорирует последующие попадания.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "e27efed1-2", "title": "MRR", "text": "Учитывает первый релевантный ответ.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "e27efed1-3", "title": "MRR", "text": "MRR: Средний обратный ранг.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "a5851e38-1", "title": "nDCG", "text": "Оценка порядка выдачи.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "a5851e38-2", "title": "nDCG", "text": "Делит накопленный выигрыш на идеальный.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "a5851e38-3", "title": "nDCG", "text": "nDCG: Нормированная дисконтированная полезность.", "category": "Информационный поиск", "source": "synthetic", "language": "ru"}
+{"id": "fc2b4216-1", "title": "C++", "text": "Управление памятью через RAII.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "fc2b4216-2", "title": "C++", "text": "Время жизни объекта связывают с ресурсом.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "fc2b4216-3", "title": "C++", "text": "C++: Язык с шаблонами и классами.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "e4bc4b10-1", "title": "C#", "text": "Запросы LINQ.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "e4bc4b10-2", "title": "C#", "text": "Свойства инкапсулируют доступ к полям.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "e4bc4b10-3", "title": "C#", "text": "C#: Язык платформы .NET.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8088ded1-1", "title": ".NET", "text": "Библиотека базовых классов.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8088ded1-2", "title": ".NET", "text": "Среда CLR исполняет управляемый код.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8088ded1-3", "title": ".NET", "text": ".NET: Платформа выполнения приложений.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "bfd951f2-1", "title": "Python 3.12", "text": "Изменения грамматики f-строк.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "bfd951f2-2", "title": "Python 3.12", "text": "Новый синтаксис параметров типов.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "bfd951f2-3", "title": "Python 3.12", "text": "Python 3.12: Версия интерпретатора языка Python.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "aaf00284-1", "title": "Рекурсия", "text": "Рост стека.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "aaf00284-2", "title": "Рекурсия", "text": "Базовый случай останавливает вызовы.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "aaf00284-3", "title": "Рекурсия", "text": "Рекурсия: Функция вызывает себя.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "1ea6212a-1", "title": "Итерация", "text": "Условие продолжения.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "1ea6212a-2", "title": "Итерация", "text": "На каждом шаге обновляется состояние.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "1ea6212a-3", "title": "Итерация", "text": "Итерация: Одно повторение цикла.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8d7038f8-1", "title": "Интерфейс", "text": "Абстракция поведения.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8d7038f8-2", "title": "Интерфейс", "text": "Реализации предоставляют согласованный набор методов.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "8d7038f8-3", "title": "Интерфейс", "text": "Интерфейс: Контракт доступных операций.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "acc6243b-1", "title": "Наследование", "text": "Иерархия типов.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "acc6243b-2", "title": "Наследование", "text": "Потомок может переопределять методы.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "acc6243b-3", "title": "Наследование", "text": "Наследование: Класс расширяет базовый тип.", "category": "Программирование", "source": "synthetic", "language": "ru"}
+{"id": "10b34932-1", "title": "Node.js", "text": "Серверное выполнение скриптов.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "10b34932-2", "title": "Node.js", "text": "Цикл событий обслуживает асинхронный ввод.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "10b34932-3", "title": "Node.js", "text": "Node.js: Среда запуска JavaScript.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "cec9f373-1", "title": "REST API", "text": "Отсутствие состояния сессии на сервере.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "cec9f373-2", "title": "REST API", "text": "Запрос содержит необходимый контекст.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "cec9f373-3", "title": "REST API", "text": "REST API: Интерфейс доступа к ресурсам.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "9f738ce8-1", "title": "HTML", "text": "Семантика заголовков.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "9f738ce8-2", "title": "HTML", "text": "Элементы образуют дерево документа.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "9f738ce8-3", "title": "HTML", "text": "HTML: Разметка структуры страницы.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "194e13da-1", "title": "CSS", "text": "Каскад правил.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "194e13da-2", "title": "CSS", "text": "Селекторы выбирают элементы документа.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "194e13da-3", "title": "CSS", "text": "CSS: Стили отображения страницы.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "917a4934-1", "title": "Куки", "text": "Идентификатор сессии.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "917a4934-2", "title": "Куки", "text": "Подходящие запросы передают их серверу.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "917a4934-3", "title": "Куки", "text": "Куки: Браузер хранит пары имени и значения.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "7e6d951e-1", "title": "Локальное хранилище", "text": "Хранение между сеансами.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "7e6d951e-2", "title": "Локальное хранилище", "text": "Значения доступны через localStorage.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "7e6d951e-3", "title": "Локальное хранилище", "text": "Локальное хранилище: Браузер сохраняет данные сайта.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "2a1fdbf5-1", "title": "Прокси", "text": "Фильтрация трафика.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "2a1fdbf5-2", "title": "Прокси", "text": "Перенаправляет запросы получателю.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "2a1fdbf5-3", "title": "Прокси", "text": "Прокси: Посредник между клиентом и сервером.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "4b1fbc57-1", "title": "Балансировщик", "text": "Проверка работоспособности.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "4b1fbc57-2", "title": "Балансировщик", "text": "Выбирает доступный узел из группы.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "4b1fbc57-3", "title": "Балансировщик", "text": "Балансировщик: Распределение нагрузки между серверами.", "category": "Веб", "source": "synthetic", "language": "ru"}
+{"id": "7563df24-1", "title": "Кэш", "text": "Локальность доступа.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "7563df24-2", "title": "Кэш", "text": "При промахе блок загружают из следующего уровня.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "7563df24-3", "title": "Кэш", "text": "Кэш: Быстрая память для повторных обращений.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "1e94b9c2-1", "title": "Регистр", "text": "Быстрый доступ ядра.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "1e94b9c2-2", "title": "Регистр", "text": "Хранит операнды инструкции.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "1e94b9c2-3", "title": "Регистр", "text": "Регистр: Малая ячейка внутри процессора.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e305b98b-1", "title": "Конвейер", "text": "Рост пропускной способности.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e305b98b-2", "title": "Конвейер", "text": "Зависимости данных вызывают остановки.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e305b98b-3", "title": "Конвейер", "text": "Конвейер: Перекрывает стадии разных команд.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e775d581-1", "title": "Предсказание переходов", "text": "Спекулятивная выборка команд.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e775d581-2", "title": "Предсказание переходов", "text": "Ошибка требует сбросить часть конвейера.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "e775d581-3", "title": "Предсказание переходов", "text": "Предсказание переходов: Угадывает направление ветвления.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "3b6f9d19-1", "title": "ОЗУ", "text": "Хранение рабочих данных.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "3b6f9d19-2", "title": "ОЗУ", "text": "Обычно теряет данные без питания.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "3b6f9d19-3", "title": "ОЗУ", "text": "ОЗУ: Оперативная память для программ.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "215a288c-1", "title": "ПЗУ", "text": "Хранение прошивки.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "215a288c-2", "title": "ПЗУ", "text": "Сохраняет содержимое после отключения.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "215a288c-3", "title": "ПЗУ", "text": "ПЗУ: Постоянное запоминающее устройство.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "67a21b88-1", "title": "Шина данных", "text": "Обмен с памятью.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "67a21b88-2", "title": "Шина данных", "text": "Разрядность определяет ширину передачи.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "67a21b88-3", "title": "Шина данных", "text": "Шина данных: Передаёт значения между компонентами.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "2bb4ce6a-1", "title": "Шина адреса", "text": "Выбор расположения данных.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "2bb4ce6a-2", "title": "Шина адреса", "text": "Число линий ограничивает адресное пространство.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "2bb4ce6a-3", "title": "Шина адреса", "text": "Шина адреса: Указывает адрес ячейки.", "category": "Архитектура", "source": "synthetic", "language": "ru"}
+{"id": "1de2453f-1", "title": "Среднее", "text": "Арифметическая мера положения.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "1de2453f-2", "title": "Среднее", "text": "Крайние значения сдвигают оценку центра.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "1de2453f-3", "title": "Среднее", "text": "Среднее: Сумма значений делится на количество.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "cb79eab2-1", "title": "Медиана", "text": "Пятидесятый процентиль.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "cb79eab2-2", "title": "Медиана", "text": "Устойчива к отдельным выбросам.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "cb79eab2-3", "title": "Медиана", "text": "Медиана: Центральное значение упорядоченного ряда.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "1075f1ee-1", "title": "Дисперсия", "text": "Мера разброса.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "1075f1ee-2", "title": "Дисперсия", "text": "Единицы измерения возводятся в квадрат.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "1075f1ee-3", "title": "Дисперсия", "text": "Дисперсия: Среднее квадратов отклонений от ожидания.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "0cabf3e1-1", "title": "Стандартное отклонение", "text": "Характеристика масштаба.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "0cabf3e1-2", "title": "Стандартное отклонение", "text": "Выражено в единицах исходной величины.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "0cabf3e1-3", "title": "Стандартное отклонение", "text": "Стандартное отклонение: Корень из дисперсии.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "a0259733-1", "title": "Корреляция", "text": "Связь не доказывает причинность.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "a0259733-2", "title": "Корреляция", "text": "Коэффициент Пирсона отражает линейную зависимость.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "a0259733-3", "title": "Корреляция", "text": "Корреляция: Измеряет статистическую связь.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "613183e0-1", "title": "Ковариация", "text": "Знак совместного изменения.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "613183e0-2", "title": "Ковариация", "text": "Зависит от масштаба переменных.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "613183e0-3", "title": "Ковариация", "text": "Ковариация: Ожидание произведения центрированных величин.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "bc0d0a2c-1", "title": "Бутстреп", "text": "Оценка неопределённости.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "bc0d0a2c-2", "title": "Бутстреп", "text": "Имитация распределения статистики по данным.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "bc0d0a2c-3", "title": "Бутстреп", "text": "Бутстреп: Повторная выборка с возвращением.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "9bd35ab0-1", "title": "Перестановочный тест", "text": "Требование обменности.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "9bd35ab0-2", "title": "Перестановочный тест", "text": "Сравнивает наблюдаемую разницу с переставленными.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "9bd35ab0-3", "title": "Перестановочный тест", "text": "Перестановочный тест: Меняет метки при нулевой гипотезе.", "category": "Статистика", "source": "synthetic", "language": "ru"}
+{"id": "f82078c6-1", "title": "Нейрон", "text": "Элемент нейронной сети.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "f82078c6-2", "title": "Нейрон", "text": "К сумме применяется активация.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "f82078c6-3", "title": "Нейрон", "text": "Нейрон: Суммирует входы с весами.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "11823032-1", "title": "Перцептрон", "text": "Разделение классов гиперплоскостью.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "11823032-2", "title": "Перцептрон", "text": "При ошибке меняет веса по примеру.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "11823032-3", "title": "Перцептрон", "text": "Перцептрон: Линейный классификатор с порогом.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "ef10070c-1", "title": "Градиентный спуск", "text": "Минимизация потерь.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "ef10070c-2", "title": "Градиентный спуск", "text": "Скорость обучения регулирует величину шага.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "ef10070c-3", "title": "Градиентный спуск", "text": "Градиентный спуск: Шаг против градиента функции.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "cbfb9bda-1", "title": "Обратное распространение", "text": "Производные по слоям.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "cbfb9bda-2", "title": "Обратное распространение", "text": "Цепное правило применяется от выхода ко входу.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "cbfb9bda-3", "title": "Обратное распространение", "text": "Обратное распространение: Вычисляет градиенты весов нейронной сети.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "8634e35e-1", "title": "Агент", "text": "Обучение поведения.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "8634e35e-2", "title": "Агент", "text": "Получает наблюдения и награду.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "8634e35e-3", "title": "Агент", "text": "Агент: Выбирает действия в среде.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "4bb82d3a-1", "title": "Политика", "text": "Стратегия поведения.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "4bb82d3a-2", "title": "Политика", "text": "По состоянию можно получить распределение действий.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "4bb82d3a-3", "title": "Политика", "text": "Политика: Задаёт выбор действий агента.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "bffc1819-1", "title": "Эвристика", "text": "Направление перебора.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "bffc1819-2", "title": "Эвристика", "text": "Помогает сократить число проверяемых состояний.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "bffc1819-3", "title": "Эвристика", "text": "Эвристика: Приближённая оценка для поиска.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "1b67f46c-1", "title": "Минимакс", "text": "Оценка худшего ответа.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "1b67f46c-2", "title": "Минимакс", "text": "Чередование максимума и минимума в дереве игры.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "1b67f46c-3", "title": "Минимакс", "text": "Минимакс: Выбор хода против оптимального соперника.", "category": "ИИ", "source": "synthetic", "language": "ru"}
+{"id": "554a340c-1", "title": "Лемматизация", "text": "Нормализация существительных.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "554a340c-2", "title": "Лемматизация", "text": "Разбор учитывает морфологические признаки.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "554a340c-3", "title": "Лемматизация", "text": "Лемматизация: Приводит словоформы к словарной форме.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "1abc1d6b-1", "title": "Стемминг", "text": "Сокращение словоформ.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "1abc1d6b-2", "title": "Стемминг", "text": "Полученная основа может отсутствовать в словаре.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "1abc1d6b-3", "title": "Стемминг", "text": "Стемминг: Отсекает окончания по правилам.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "61d4ec41-1", "title": "Токенизация", "text": "Выделение слов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "61d4ec41-2", "title": "Токенизация", "text": "Границы определяются правилами обработки пунктуации.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "61d4ec41-3", "title": "Токенизация", "text": "Токенизация: Делит текст на токены.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "d04acd8d-1", "title": "Сегментация предложений", "text": "Разбиение абзаца.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "d04acd8d-2", "title": "Сегментация предложений", "text": "Точки сокращений мешают простому делению.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "d04acd8d-3", "title": "Сегментация предложений", "text": "Сегментация предложений: Ищет границы предложений в тексте.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "2a3cd6fe-1", "title": "Омонимия", "text": "Лексическая неоднозначность.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "2a3cd6fe-2", "title": "Омонимия", "text": "Контекст помогает выбрать разбор слова.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "2a3cd6fe-3", "title": "Омонимия", "text": "Омонимия: Одинаковая форма при разных значениях.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "3aaa8769-1", "title": "Синонимия", "text": "Вариативность выражения.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "3aaa8769-2", "title": "Синонимия", "text": "Замена термина способна расширить запрос.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "3aaa8769-3", "title": "Синонимия", "text": "Синонимия: Разные слова близки по смыслу.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "90ae6148-1", "title": "Стоп-слова", "text": "Фильтрация служебной лексики.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "90ae6148-2", "title": "Стоп-слова", "text": "Удаление предлогов меняет состав запроса.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "90ae6148-3", "title": "Стоп-слова", "text": "Стоп-слова: Частотные слова из списка исключений.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "b079d100-1", "title": "Частотный словарь", "text": "Распределение лексики.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "b079d100-2", "title": "Частотный словарь", "text": "При подсчёте учитываются вхождения токенов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "b079d100-3", "title": "Частотный словарь", "text": "Частотный словарь: Содержит частоты слов корпуса.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "36098c92-1", "title": "Ёмкость словаря", "text": "Затраты на хранение терминов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "36098c92-2", "title": "Ёмкость словаря", "text": "Редкие формы увеличивают размер словаря.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "36098c92-3", "title": "Ёмкость словаря", "text": "Ёмкость словаря: Количество различных токенов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "92db9484-1", "title": "Словоформа", "text": "Морфологический вариант лексемы.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "92db9484-2", "title": "Словоформа", "text": "Падеж изменяет форму существительного.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "92db9484-3", "title": "Словоформа", "text": "Словоформа: Грамматический вариант слова.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "0de7ccce-1", "title": "Языковая модель", "text": "Генерация текста.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "0de7ccce-2", "title": "Языковая модель", "text": "По контексту предсказывает следующий токен.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "0de7ccce-3", "title": "Языковая модель", "text": "Языковая модель: Оценивает вероятности последовательностей слов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "f430708b-1", "title": "Биграмма", "text": "Учитывает соседство токенов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "f430708b-2", "title": "Биграмма", "text": "Описывает локальный порядок слов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}
+{"id": "f430708b-3", "title": "Биграмма", "text": "Биграмма: Пара соседних элементов.", "category": "Обработка языка", "source": "synthetic", "language": "ru"}

@@ -307,6 +307,33 @@ function show(i) {
         "Оценка",
         "nDCG учитывает порядок и степень релевантности. MRR — обратную позицию первого ответа, Recall — охват, Precision — точность. Интервалы получены парным бутстрепом. Единица выборки — группа запросов. Порог для бинарных метрик — 1.",
       );
+  if (i === 0 && r.heldout) {
+    const labels = {
+      base: "База",
+      preprocessing: "Предобработка",
+      fixed_11: "Маска 11",
+      tuning_11: "Параметры при 11",
+      joint: "Совместный выбор",
+    };
+    panel.insertAdjacentHTML(
+      "beforeend",
+      box(
+        "Отложенная выборка · " + r.heldout.count + " запросов",
+        table(
+          ["Проверка", "Маска", "k₁", "b", "nDCG@5", "MRR@5", "Recall@5"],
+          Object.entries(r.heldout.scores).map(([key, x]) => [
+            esc(labels[key] || key),
+            x.mask,
+            x.k1,
+            x.b,
+            f(x.nDCG),
+            f(x.MRR),
+            f(x.Recall),
+          ]),
+        ),
+      ),
+    );
+  }
   if ($("#metric")) {
     const draw = () => charts($("#charts"), r, metric, i);
     $("#metric").onchange = (e) => {
@@ -607,7 +634,8 @@ function lab() {
           "<p>" +
             esc(s["исходный"]) +
             "</p>" +
-            ["токенизация", "регистр и ё", "удалено", "tokens"]
+            Object.keys(s)
+              .filter((key) => !["исходный", "spans"].includes(key))
               .map(
                 (x) =>
                   "<p>" +

@@ -82,6 +82,16 @@ def saved(name):
     r = json.loads(path.read_text("utf8"))
     if ds.checksum != r["checksum"]:
         raise HTTPException(409, "Изменился корпус. Пересчитайте отчёт.")
+    test_path = path.with_name("test.json")
+    if test_path.exists():
+        test = json.loads(test_path.read_text("utf8"))
+        r["heldout"] = dict(
+            count=len(test["queries"]),
+            scores={
+                key: {m: row[m] for m in ["mask", "k1", "b", "nDCG", "MRR", "Recall"]}
+                for key, row in test["results"].items()
+            },
+        )
     return r
 
 

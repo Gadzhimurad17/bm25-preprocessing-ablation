@@ -85,10 +85,17 @@ def trace(text: str, c: Config) -> dict:
         words = [w.replace("ё", "е").replace("Ё", "Е") for w in words]
     result["регистр и ё"] = words
     pairs = list(enumerate(words))
+
+    def transform(items):
+        fn = lemma if c.lemmatization else stem if c.stemming else None
+        if not fn:
+            return items
+        changed = [(i, fn(w)) for i, w in items]
+        result["лемматизация" if c.lemmatization else "стемминг"] = [w for _, w in changed]
+        return changed
+
     if c.after:
-        pairs = [
-            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w) for i, w in pairs
-        ]
+        pairs = transform(pairs)
     stop = (
         (STOP | (EXTRA if c.extended else set()) | {x.lower() for x in c.custom})
         if c.remove_stopwords
@@ -96,10 +103,9 @@ def trace(text: str, c: Config) -> dict:
     )
     result["удалено"] = [w for i, w in pairs if w.lower() in stop]
     pairs = [(i, w) for i, w in pairs if w.lower() not in stop]
+    result["после фильтрации"] = [w for _, w in pairs]
     if not c.after:
-        pairs = [
-            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w) for i, w in pairs
-        ]
+        pairs = transform(pairs)
     result["tokens"] = [w for i, w in pairs]
     result["spans"] = [matches[i].span() for i, w in pairs]
     return result

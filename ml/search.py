@@ -1,50 +1,105 @@
-import re
 from collections import Counter, defaultdict
-from functools import lru_cache
-from math import log1p
+from math import isfinite, log1p, sqrt
+from time import perf_counter
 
-from pymorphy3 import MorphAnalyzer
-
-MORPH = MorphAnalyzer()
-STOP = set("а в во и из к на по с со для как при от у о об или через".split())
-
-
-@lru_cache(maxsize=20000)
-def lemma(word):
-    if not re.fullmatch("[а-яё]+", word.lower()):
-        return word
-    normal = MORPH.parse(word.lower())[0].normal_form
-    if word.isupper():
-        return normal.upper()
-    return normal.capitalize() if word.istitle() else normal
-
-
-def tokenize(text, mask):
-    words = re.findall(r"\w+", text) if mask & 8 else text.split()
-    if mask & 1:
-        words = [w.lower() for w in words]
-    if mask & 4:
-        words = [w for w in words if w.lower() not in STOP]
-    return [lemma(w) for w in words] if mask & 2 else words
+from .preprocessing import Config, tokens
+from .preprocessing import tokenize as tokenize
 
 
 class BM25:
-    def __init__(self, docs, mask, k1=1.5, b=0.75):
-        self.mask = mask
-        self.index = defaultdict(list)
-        tokens = {i: tokenize(d, mask) for i, d in docs.items()}
-        n = len(tokens)
-        avg = sum(map(len, tokens.values())) / n or 1
-        df = Counter(t for words in tokens.values() for t in set(words))
-        for i, words in tokens.items():
-            norm = k1 * (1 - b + b * len(words) / avg)
-            for term, freq in Counter(words).items():
-                idf = log1p((n - df[term] + .5) / (df[term] + .5))
-                self.index[term].append((i, idf * freq * (k1 + 1) / (freq + norm)))
+    def __init__(
+        self,
+        docs: dict,
+        mask: int | Config,
+        k1: float = 1.5,
+        b: float = 0.75,
+        algorithm: str = "BM25",
+    ):
+        if (
+            not docs
+            or not isfinite(k1)
+            or k1 <= 0
+            or not 0 <= b <= 1
+            or algorithm not in ("BM25", "Boolean", "TF-IDF")
+        ):
+            raise ValueError("Проверьте корпус и параметры модели")
+        self.config = mask if isinstance(mask, Config) else Config.from_mask(mask)
+        self.k1, self.b, self.algorithm = k1, b, algorithm
+        self.build_index(docs)
 
-    def rank(self, query):
+    def build_index(self, docs: dict):
+        start = perf_counter()
+        counts = {i: Counter(tokens(d, self.config)) for i, d in docs.items()}
+        prepared = perf_counter()
+        self.lengths = {i: c.total() for i, c in counts.items()}
+        self.avg = sum(self.lengths.values()) / len(counts)
+        self.df = Counter(t for c in counts.values() for t in c)
+        self.n = len(counts)
+        self.index = defaultdict(dict)
+        self.norm = {}
+        for i, c in counts.items():
+            self.norm[i] = self.k1 * (
+                1 - self.b + self.b * self.lengths[i] / (self.avg or 1)
+            )
+            cosine = (
+                sqrt(sum((f * self.idf(t)) ** 2 for t, f in c.items()))
+                if self.algorithm == "TF-IDF"
+                else 1
+            )
+            for t, f in c.items():
+                weight = self.idf(t) * f * (self.k1 + 1) / (f + self.norm[i])
+                if self.algorithm == "Boolean":
+                    weight = 1
+                if self.algorithm == "TF-IDF":
+                    weight = f * self.idf(t) / cosine
+                self.index[t][i] = (f, weight)
+        self.stats = dict(
+            preprocess_ms=(prepared - start) * 1000,
+            index_ms=(perf_counter() - prepared) * 1000,
+            vocab=len(self.df),
+            postings=self.df.total(),
+        )
+
+    def idf(self, t: str) -> float:
+        if self.algorithm == "TF-IDF":
+            return 1 + log1p((self.n - self.df[t]) / (1 + self.df[t]))
+        return log1p((self.n - self.df[t] + 0.5) / (self.df[t] + 0.5))
+
+    def query(self, q: str) -> dict:
+        counts = Counter(tokens(q, self.config))
+        if self.algorithm != "TF-IDF":
+            return dict.fromkeys(counts, 1)
+        weights = {t: f * self.idf(t) for t, f in counts.items() if t in self.df}
+        norm = sqrt(sum(v * v for v in weights.values()))
+        return {t: v / norm for t, v in weights.items()}
+
+    def rank(self, query: str) -> list:
         scores = Counter()
-        for term in dict.fromkeys(tokenize(query, self.mask)):
-            for i, weight in self.index.get(term, ()):
-                scores[i] += weight
+        for t, x in self.query(query).items():
+            for i, (_, weight) in self.index.get(t, {}).items():
+                scores[i] += weight * x
+        if self.algorithm == "Boolean":
+            scores = {i: 1 for i in scores}
         return sorted(scores.items(), key=lambda p: (-p[1], p[0]))
+
+    def explain(self, q: str, i) -> dict:
+        terms = []
+        for t, x in self.query(q).items():
+            if i in self.index.get(t, {}):
+                tf, w = self.index[t][i]
+                terms.append(
+                    dict(term=t, tf=tf, df=self.df[t], idf=self.idf(t), value=w * x)
+                )
+        if self.algorithm == "Boolean":
+            for term in terms:
+                term["value"] = 1 / len(terms)
+        return dict(
+            length=self.lengths[i],
+            avg=self.avg,
+            norm=self.norm[i],
+            terms=terms,
+            score=sum(t["value"] for t in terms),
+        )
+
+    def get_statistics(self) -> dict:
+        return self.stats.copy()

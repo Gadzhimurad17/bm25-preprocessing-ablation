@@ -1,0 +1,20 @@
+{"id": "q056e6b1c", "text": "почему поиск делит интервал пополам", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "длинный", "group": "0", "split": "development"}
+{"id": "q0ff39ac5", "text": "поиск перебором", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "синоним", "group": "0", "split": "development"}
+{"id": "q662695d9", "text": "стеки", "category": "Алгоритмы", "difficulty": "средний", "query_type": "число", "group": "1", "split": "development"}
+{"id": "qaec93b16", "text": "очередь", "category": "Алгоритмы", "difficulty": "средний", "query_type": "короткий", "group": "1", "split": "development"}
+{"id": "q259a22b0", "text": "обойти граф в ширину", "category": "Алгоритмы", "difficulty": "средний", "query_type": "глагол", "group": "2", "split": "development"}
+{"id": "qc539d116", "text": "обхода в глубину", "category": "Алгоритмы", "difficulty": "средний", "query_type": "падеж", "group": "2", "split": "development"}
+{"id": "q0a6bfcf7", "text": "слияние массивов", "category": "Алгоритмы", "difficulty": "средний", "query_type": "падеж", "group": "3", "split": "test"}
+{"id": "q315349b5", "text": "быстрая сортировкка", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "опечатка", "group": "3", "split": "test"}
+{"id": "qb149afb9", "text": "B-tree", "category": "Базы данных", "difficulty": "простой", "query_type": "дефис", "group": "4", "split": "test"}
+{"id": "q86015f73", "text": "индекс по хешу", "category": "Базы данных", "difficulty": "средний", "query_type": "предлог", "group": "4", "split": "test"}
+{"id": "q610cec29", "text": "SQL-запрос!", "category": "Базы данных", "difficulty": "средний", "query_type": "пунктуация", "group": "5", "split": "development"}
+{"id": "qa429549e", "text": "как соединять таблицы в sql", "category": "Базы данных", "difficulty": "средний", "query_type": "смешанный", "group": "5", "split": "development"}
+{"id": "q740bcff9", "text": "транзакции", "category": "Базы данных", "difficulty": "средний", "query_type": "число", "group": "6", "split": "development"}
+{"id": "q306dd43d", "text": "блокировки строки", "category": "Базы данных", "difficulty": "средний", "query_type": "падеж", "group": "6", "split": "development"}
+{"id": "qe9d7aa0b", "text": "ключ", "category": "Базы данных", "difficulty": "сложный", "query_type": "многозначный", "group": "7", "split": "development"}
+{"id": "q7b1899f9", "text": "ссылочная целостность", "category": "Базы данных", "difficulty": "сложный", "query_type": "синоним", "group": "7", "split": "development"}
+{"id": "q2773977c", "text": "k-means кластеризация", "category": "Машинное обучение", "difficulty": "средний", "query_type": "дефис", "group": "8", "split": "development"}
+{"id": "qa65141c7", "text": "dbscan", "category": "Машинное обучение", "difficulty": "средний", "query_type": "регистр", "group": "8", "split": "development"}
+{"id": "qc01bff94", "text": "линейную регрессию", "category": "Машинное обучение", "difficulty": "средний", "query_type": "падеж", "group": "9", "split": "test"}
+{"id": "qbedf24ab", "text": "регрессия для классификации", "category": "Машинное обучение", "difficulty": "средний", "query_type": "предлог", "group": "9", "split": "test"}

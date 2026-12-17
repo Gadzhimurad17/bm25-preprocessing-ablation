@@ -1,0 +1,60 @@
+{"id": "056e6b1c-1", "title": "Бинарный поиск", "text": "Логарифмическое число сравнений.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "056e6b1c-2", "title": "Бинарный поиск", "text": "В отсортированном массиве ищут середину и отбрасывают половину.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "056e6b1c-3", "title": "Бинарный поиск", "text": "Бинарный поиск: Делит интервал пополам.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-1", "title": "Линейный поиск", "text": "До n сравнений.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-2", "title": "Линейный поиск", "text": "Можно искать в неотсортированном массиве.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0ff39ac5-3", "title": "Линейный поиск", "text": "Линейный поиск: Перебор проверяет элементы по порядку.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-1", "title": "Стек", "text": "Хранение вложенных вызовов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-2", "title": "Стек", "text": "Извлечение идёт с вершины.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "662695d9-3", "title": "Стек", "text": "Стек: Последним пришёл и первым вышел.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-1", "title": "Очередь", "text": "Порядок обслуживания заявок.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-2", "title": "Очередь", "text": "Добавляют в хвост и берут из головы.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "aec93b16-3", "title": "Очередь", "text": "Очередь: Первым приходит и первым выходит.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-1", "title": "Обход в ширину", "text": "Кратчайшие пути без весов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-2", "title": "Обход в ширину", "text": "Очередь хранит вершины на границе обхода.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "259a22b0-3", "title": "Обход в ширину", "text": "Обход в ширину: Граф посещают по слоям.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-1", "title": "Обход в глубину", "text": "Поиск циклов.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-2", "title": "Обход в глубину", "text": "Возврат к развилке через стек.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "c539d116-3", "title": "Обход в глубину", "text": "Обход в глубину: Углубляется до тупика.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-1", "title": "Сортировка слиянием", "text": "Нужна память под слияние.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-2", "title": "Сортировка слиянием", "text": "Массив делится на две части рекурсивно.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "0a6bfcf7-3", "title": "Сортировка слиянием", "text": "Сортировка слиянием: Объединяет отсортированные массивы.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-1", "title": "Быстрая сортировка", "text": "Худший случай квадратичный.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-2", "title": "Быстрая сортировка", "text": "Выбор опоры влияет на глубину рекурсии.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "315349b5-3", "title": "Быстрая сортировка", "text": "Быстрая сортировка: Делит элементы относительно опорного.", "category": "Алгоритмы", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-1", "title": "B-tree", "text": "Индекс для дисковых страниц.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-2", "title": "B-tree", "text": "Узел содержит несколько ключей и потомков.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "b149afb9-3", "title": "B-tree", "text": "B-tree: Сбалансированное дерево поиска.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-1", "title": "Хеш-индекс", "text": "Не сохраняет порядок ключей.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-2", "title": "Хеш-индекс", "text": "Равенство проверяется после коллизии.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "86015f73-3", "title": "Хеш-индекс", "text": "Хеш-индекс: Хеш ключа определяет корзину.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-1", "title": "SQL-запрос", "text": "Проекция столбцов.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-2", "title": "SQL-запрос", "text": "WHERE ограничивает результат условием.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "610cec29-3", "title": "SQL-запрос", "text": "SQL-запрос: SELECT выбирает строки таблицы.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-1", "title": "SQL JOIN", "text": "Связь заказов и клиентов.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-2", "title": "SQL JOIN", "text": "Внутреннее соединение исключает строки без пары.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "a429549e-3", "title": "SQL JOIN", "text": "SQL JOIN: Соединяет таблицы по условию.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-1", "title": "Транзакция", "text": "Откат через ROLLBACK.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-2", "title": "Транзакция", "text": "COMMIT фиксирует результат.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "740bcff9-3", "title": "Транзакция", "text": "Транзакция: Объединяет несколько изменений.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-1", "title": "Блокировка строк", "text": "Конфликт доступа.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-2", "title": "Блокировка строк", "text": "Обновление может ждать завершения транзакции.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "306dd43d-3", "title": "Блокировка строк", "text": "Блокировка строк: Ограничивает конкурентную запись.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-1", "title": "Первичный ключ", "text": "Уникальность в таблице.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-2", "title": "Первичный ключ", "text": "Не допускает пустого значения.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "e9d7aa0b-3", "title": "Первичный ключ", "text": "Первичный ключ: Однозначно определяет строку.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-1", "title": "Внешний ключ", "text": "Связь с родительской записью.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-2", "title": "Внешний ключ", "text": "Ограничение обеспечивает ссылочную целостность.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "7b1899f9-3", "title": "Внешний ключ", "text": "Внешний ключ: Ссылается на ключ связанной таблицы.", "category": "Базы данных", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-1", "title": "k-means", "text": "Число кластеров задают заранее.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-2", "title": "k-means", "text": "Центры обновляют средними точек.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "2773977c-3", "title": "k-means", "text": "k-means: Кластеризация по ближайшим центрам.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-1", "title": "DBSCAN", "text": "Обнаружение шума.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-2", "title": "DBSCAN", "text": "Радиус определяет соседей.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "a65141c7-3", "title": "DBSCAN", "text": "DBSCAN: Выделяет плотные группы точек.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-1", "title": "Линейная регрессия", "text": "Линейная зависимость.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-2", "title": "Линейная регрессия", "text": "Коэффициенты подбирают методом наименьших квадратов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "c01bff94-3", "title": "Линейная регрессия", "text": "Линейная регрессия: Прогнозирует число по признакам.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-1", "title": "Логистическая регрессия", "text": "Логарифм отношения шансов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-2", "title": "Логистическая регрессия", "text": "Бинарная классификация объектов.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}
+{"id": "bedf24ab-3", "title": "Логистическая регрессия", "text": "Логистическая регрессия: Вероятность класса через сигмоиду.", "category": "Машинное обучение", "source": "synthetic", "language": "ru"}

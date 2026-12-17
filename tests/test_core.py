@@ -36,7 +36,9 @@ class Core(unittest.TestCase):
         for m in (-1, 16, False):
             self.assertRaises(ValueError, Config.from_mask, m)
         c = Config(tokenizer="tech")
-        line = "C++ C# .NET Node.js B-tree TF-IDF HTTP/2 SQL-запрос Python 3.12 REST API k-means BM25"
+        line = (
+            "C++ C# .NET Node.js B-tree TF-IDF HTTP/2 SQL-запрос Python 3.12 REST API k-means BM25"
+        )
         self.assertEqual(list(tokens("«" + line + "» — !", c)), line.split())
         self.assertRaises(ValueError, c.mask)
         self.assertEqual(
@@ -44,15 +46,11 @@ class Core(unittest.TestCase):
             ("еж", "доме"),
         )
         self.assertEqual(
-            trace("о домах", Config.from_mask(7, after=True, custom=("дом",)))[
-                "tokens"
-            ],
+            trace("о домах", Config.from_mask(7, after=True, custom=("дом",)))["tokens"],
             [],
         )
         self.assertTrue(tokens("домами", Config(stemming=True)))
-        self.assertRaises(
-            ValueError, trace, "a", Config(stemming=True, lemmatization=True)
-        )
+        self.assertRaises(ValueError, trace, "a", Config(stemming=True, lemmatization=True))
 
     def test_rank(self):
         for algo in ["BM25", "TF-IDF", "Boolean"]:
@@ -72,6 +70,4 @@ class Core(unittest.TestCase):
     def test_groups(self):
         d = dataset("extended")
         self.assertEqual(len(d.docs), 300)
-        self.assertFalse(
-            {q["group"] for q in d.select()} & {q["group"] for q in d.select("test")}
-        )
+        self.assertFalse({q["group"] for q in d.select()} & {q["group"] for q in d.select("test")})

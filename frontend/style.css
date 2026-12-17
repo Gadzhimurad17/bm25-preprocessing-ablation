@@ -1,0 +1,305 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f8fafc;
+  --card: white;
+  --tx: #0f172a;
+  --mut: #52617a;
+  --line: #e2e8f0;
+  --blue: #2563eb;
+  --up: #057957;
+  --down: #dc2626;
+  --soft: #eef4ff;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #101622;
+  --card: #192232;
+  --tx: #f1f5ff;
+  --mut: #b2c0d3;
+  --line: #344053;
+  --blue: #93b7ff;
+  --up: #47dcb0;
+  --down: #ff9393;
+  --soft: #24344f;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 15px/1.55 system-ui;
+}
+aside {
+  width: 258px;
+  padding: 28px 15px;
+  background: var(--card);
+  position: fixed;
+  inset: 0 auto 0 0;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+aside small {
+  display: block;
+  margin: 34px 12px;
+}
+main {
+  margin-left: 258px;
+  padding: 26px 3vw 70px;
+  max-width: 1480px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin-bottom: 2px;
+}
+h2 {
+  font-size: 18px;
+}
+aside h2 {
+  font-size: 22px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 10px 35px;
+}
+p,
+small,
+label {
+  color: var(--mut);
+}
+small {
+  font-size: 13px;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 26px;
+}
+button,
+input,
+select,
+a {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+button,
+a {
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+button:hover,
+a:hover,
+nav .active {
+  background: var(--soft);
+  color: var(--blue);
+}
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  text-align: left;
+  width: 100%;
+  font-size: 14px;
+  margin: 4px 0;
+  padding: 12px 8px;
+  color: var(--mut);
+  font-weight: 550;
+}
+nav svg {
+  flex: none;
+}
+button.primary {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+article,
+section {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 20px;
+  min-width: 0;
+  overflow: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#panel {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 18px;
+}
+article b {
+  font-size: 25px;
+  display: block;
+  letter-spacing: -0.7px;
+}
+article small {
+  display: block;
+}
+.up {
+  color: var(--up);
+}
+.down,
+#status {
+  color: var(--down);
+}
+.tag,
+code {
+  color: var(--blue);
+  padding: 3px 8px;
+  background: var(--soft);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-weight: 550;
+  color: var(--mut);
+}
+tr.best,
+tr:hover {
+  background: var(--soft);
+}
+input {
+  min-width: 0;
+  color: var(--tx);
+}
+input[type="number"] {
+  width: 84px;
+}
+input[type="checkbox"] {
+  accent-color: #2563eb;
+}
+section .row {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+details {
+  padding: 10px 0;
+  overflow: auto;
+}
+#q {
+  flex: 1;
+  font-size: 18px;
+  padding: 12px;
+}
+.hit {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+mark {
+  background: #ffed97;
+  color: #362b00;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+figure {
+  margin: 0;
+  overflow: auto;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  min-width: 385px;
+}
+figure text {
+  font: 13px system-ui;
+  fill: var(--tx);
+}
+figure rect:hover {
+  opacity: 0.7;
+}
+@media (max-width: 1050px) {
+  aside {
+    position: static;
+    width: auto;
+    padding: 16px;
+  }
+  aside h2 {
+    margin: 0 0 12px;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+  }
+  nav button {
+    white-space: nowrap;
+    width: auto;
+  }
+  aside small {
+    display: none;
+  }
+  main {
+    margin: 0;
+    padding: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  section,
+  article {
+    padding: 14px;
+  }
+  article b {
+    font-size: 21px;
+  }
+  header {
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}

@@ -72,9 +72,7 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
         )
         rankings = [model.rank(q["text"]) for q in qs]
         curves[str(mask)] = {
-            str(j): average(
-                [measure(rank, ds.labels[q["id"]], j) for rank, q in zip(rankings, qs)]
-            )
+            str(j): average([measure(rank, ds.labels[q["id"]], j) for rank, q in zip(rankings, qs)])
             for j in KS
         }
     best = max(rows, key=lambda r: r["nDCG"])["mask"]
@@ -119,9 +117,7 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
     categories = {}
     for field in ("category", "query_type", "difficulty"):
         categories[field] = {
-            value: [
-                average([s for s, q in zip(p, qs) if q[field] == value]) for p in per
-            ]
+            value: [average([s for s, q in zip(p, qs) if q[field] == value]) for p in per]
             for value in sorted({q[field] for q in qs})
         }
     errors = sorted(
@@ -136,10 +132,7 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
             for x in (0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.5):
                 for y in (0, 0.25, 0.5, 0.75, 1.0):
                     model = BM25(docs, mask, x, y)
-                    vals = [
-                        measure(model.rank(q["text"]), ds.labels[q["id"]], k)
-                        for q in qs
-                    ]
+                    vals = [measure(model.rank(q["text"]), ds.labels[q["id"]], k) for q in qs]
                     gridrows.append(dict(mask=mask, k1=x, b=y, **average(vals)))
     algorithms = []
     for algo in ("Boolean", "TF-IDF", "BM25"):
@@ -156,11 +149,7 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
         dict(custom=("поиск", "для")),
     ]:
         mask = (
-            9
-            if "stemming" in opts
-            else 15
-            if set(opts) & {"after", "custom", "extended"}
-            else 11
+            9 if "stemming" in opts else 15 if set(opts) & {"after", "custom", "extended"} else 11
         )
         c = Config.from_mask(mask, **opts)
         s, t = score(BM25(docs, c, k1, b), ds, qs, k)

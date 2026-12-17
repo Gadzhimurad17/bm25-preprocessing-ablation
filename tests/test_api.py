@@ -25,3 +25,7 @@ class API(unittest.TestCase):
         a, b = c.post("/api/compare", json=dict(a=dict(**p, mask=0), b=p)).json()
         self.assertGreater(b["metrics"]["nDCG"], a["metrics"]["nDCG"])
         self.assertIsNone(c.post("/api/explain", json={"q": "<b>"}).json()["metrics"])
+
+    def test_extended(self):
+        r = TestClient(app).post("/api/explain", json={"dataset": "extended", "q": "BM25"})
+        self.assertTrue(r.json()["results"][0]["id"])

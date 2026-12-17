@@ -8,8 +8,7 @@ def inspect(model, q: str, labels: dict, k: int) -> dict:
         tokens=trace(q, model.config)["tokens"],
         top=ranking[:k],
         positions={
-            i: next((r for r, (doc, _) in enumerate(ranking, 1) if doc == i), None)
-            for i in labels
+            i: next((r for r, (doc, _) in enumerate(ranking, 1) if doc == i), None) for i in labels
         },
         scores=measure(ranking, labels, k),
     )

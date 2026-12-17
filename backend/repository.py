@@ -1,3 +1,8 @@
+import csv
+import hashlib
+import json
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,13 +20,6 @@ def load_data(folder=ROOT / "data/original"):
     return docs, queries
 
 
-import csv
-import hashlib
-import json
-from dataclasses import dataclass
-from functools import lru_cache
-
-
 @dataclass
 class Dataset:
     name: str
@@ -32,9 +30,7 @@ class Dataset:
     meta: dict
 
     def select(self, split="development"):
-        return [
-            q for q in self.queries if self.name == "original" or q["split"] == split
-        ]
+        return [q for q in self.queries if self.name == "original" or q["split"] == split]
 
 
 def read_rows(path: Path, fields: list) -> dict:
@@ -101,12 +97,7 @@ def read_dataset(folder: Path) -> Dataset:
         if next(f).strip() != "query_id\tdocument_id\trelevance":
             raise ValueError("Заголовок qrels")
         for q, i, v in csv.reader(f, delimiter="\t"):
-            if (
-                q not in qs
-                or i not in docs
-                or i in labels[q]
-                or v not in "0 1 2 3".split()
-            ):
+            if q not in qs or i not in docs or i in labels[q] or v not in "0 1 2 3".split():
                 raise ValueError("Ошибка qrels")
             labels[q][i] = int(v)
     if not all(any(r.values()) for r in labels.values()):

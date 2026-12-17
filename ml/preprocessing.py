@@ -1,6 +1,8 @@
 import re
+from dataclasses import dataclass
 from functools import lru_cache
 
+import snowballstemmer
 from pymorphy3 import MorphAnalyzer
 
 MORPH = MorphAnalyzer()
@@ -16,10 +18,6 @@ def lemma(word):
         return normal.upper()
     return normal.capitalize() if word.istitle() else normal
 
-
-from dataclasses import dataclass
-
-import snowballstemmer
 
 PATTERNS = {
     "space": r"\S+",
@@ -46,7 +44,7 @@ class Config:
 
     @classmethod
     def from_mask(cls, mask: int, **kwargs):
-        if type(mask) != int or not 0 <= mask <= 15:
+        if type(mask) is not int or not 0 <= mask <= 15:
             raise ValueError("Маска 0–15")
         return cls(
             bool(mask & 1),
@@ -89,8 +87,7 @@ def trace(text: str, c: Config) -> dict:
     pairs = list(enumerate(words))
     if c.after:
         pairs = [
-            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w)
-            for i, w in pairs
+            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w) for i, w in pairs
         ]
     stop = (
         (STOP | (EXTRA if c.extended else set()) | {x.lower() for x in c.custom})
@@ -101,8 +98,7 @@ def trace(text: str, c: Config) -> dict:
     pairs = [(i, w) for i, w in pairs if w.lower() not in stop]
     if not c.after:
         pairs = [
-            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w)
-            for i, w in pairs
+            (i, lemma(w) if c.lemmatization else stem(w) if c.stemming else w) for i, w in pairs
         ]
     result["tokens"] = [w for i, w in pairs]
     result["spans"] = [matches[i].span() for i, w in pairs]

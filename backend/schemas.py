@@ -6,9 +6,7 @@ Name = Literal["original", "extended", "external"]
 
 
 class Params(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid", allow_inf_nan=False, str_strip_whitespace=True
-    )
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True)
     q: str = Field(min_length=1, max_length=300)
     dataset: Name = "original"
     mask: int = Field(default=11, ge=0, le=15, strict=True)

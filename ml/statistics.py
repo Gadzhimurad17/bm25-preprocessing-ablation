@@ -1,9 +1,7 @@
 import numpy as np
 
 
-def paired(
-    delta: list, groups: list, base: float, seed: int = 42, reps: int = 10000
-) -> dict:
+def paired(delta: list, groups: list, base: float, seed: int = 42, reps: int = 10000) -> dict:
     """Парный кластерный bootstrap и рандомизация знака всей группы."""
     x = np.array(delta, float)
     g, idx = np.unique(groups, return_inverse=True)

@@ -17,9 +17,7 @@ from .study import freeze, heldout, study
 
 
 def save(path, obj):
-    path.write_text(
-        json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf8"
-    )
+    path.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf8")
 
 
 def tabulate(path, rows):
@@ -46,11 +44,7 @@ def main():
     if args.config:
         cfg = json.loads(args.config.read_text("utf8"))
         parser.set_defaults(
-            **{
-                k: v
-                for k, v in cfg.items()
-                if k in vars(args) and k not in ["config", "export"]
-            }
+            **{k: v for k, v in cfg.items() if k in vars(args) and k not in ["config", "export"]}
         )
     a = parser.parse_args()
     start = perf_counter()
@@ -74,9 +68,7 @@ def main():
         dependencies={
             version_name: version(version_name)
             for version_name in [
-                r.split("==")[0]
-                for r in (ROOT / "requirements.txt").read_text().splitlines()
-                if r
+                r.split("==")[0] for r in (ROOT / "requirements.txt").read_text().splitlines() if r
             ]
         },
         masks=list(range(16)),
@@ -130,9 +122,7 @@ def main():
     logging.warning("Результаты %s", out)
     if len(sys.argv) == 1:
         writer = csv.writer(sys.stdout, lineterminator="\n")
-        writer.writerow(
-            ["mask", "lower", "lemma", "stop", "words", "ndcg5", "mrr5", "recall5"]
-        )
+        writer.writerow(["mask", "lower", "lemma", "stop", "words", "ndcg5", "mrr5", "recall5"])
         for i, row in enumerate(r["rows"]):
             writer.writerow(
                 [

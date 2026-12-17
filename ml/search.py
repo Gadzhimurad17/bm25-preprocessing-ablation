@@ -38,9 +38,7 @@ class BM25:
         self.index = defaultdict(dict)
         self.norm = {}
         for i, c in counts.items():
-            self.norm[i] = self.k1 * (
-                1 - self.b + self.b * self.lengths[i] / (self.avg or 1)
-            )
+            self.norm[i] = self.k1 * (1 - self.b + self.b * self.lengths[i] / (self.avg or 1))
             cosine = (
                 sqrt(sum((f * self.idf(t)) ** 2 for t, f in c.items()))
                 if self.algorithm == "TF-IDF"
@@ -87,9 +85,7 @@ class BM25:
         for t, x in self.query(q).items():
             if i in self.index.get(t, {}):
                 tf, w = self.index[t][i]
-                terms.append(
-                    dict(term=t, tf=tf, df=self.df[t], idf=self.idf(t), value=w * x)
-                )
+                terms.append(dict(term=t, tf=tf, df=self.df[t], idf=self.idf(t), value=w * x))
         if self.algorithm == "Boolean":
             for term in terms:
                 term["value"] = 1 / len(terms)

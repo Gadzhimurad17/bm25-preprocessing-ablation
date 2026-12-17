@@ -32,10 +32,7 @@ def preprocess(p: Params):
     return dict(
         steps=steps,
         alternatives={
-            w: [
-                dict(word=a.normal_form, tag=str(a.tag), score=a.score)
-                for a in MORPH.parse(w)
-            ]
+            w: [dict(word=a.normal_form, tag=str(a.tag), score=a.score) for a in MORPH.parse(w)]
             for w in steps["токенизация"]
         },
     )
@@ -53,16 +50,13 @@ def search(p: Params):
     for i, s in ranking[: p.k]:
         d = ds.docs[i]
         t = trace(d["text"], c)
-        spans = [
-            span
-            for token, span in zip(t["tokens"], t["spans"])
-            if token in steps["tokens"]
-        ]
+        spans = [span for token, span in zip(t["tokens"], t["spans"]) if token in steps["tokens"]]
         results.append(
             dict(
                 id=i,
                 score=s,
-                **d,
+                text=d["text"],
+                title=d["title"],
                 spans=spans,
                 explain=model.explain(p.q, i),
                 grade=labels.get(i, 0) if labels is not None else None,

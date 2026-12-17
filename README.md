@@ -1,10 +1,43 @@
-# BM25 Lab · НИРС 2026
+# BM25 Lab · НИРС 2026 · второй этап
 
-**ИУ5-53б · Рабаданов, Попов**
-
+**Рабаданов, Попов · ИУ5-53б**  
 Влияние предобработки текста (регистр, лемматизация, стоп-слова, токенизация) на качество информационного поиска BM25.
 
-Локальная лаборатория для сравнения 16 конфигураций на русском языке. [Научный отчёт](docs/results.md) · [Сценарий защиты](docs/defense.md) · [Аудит](docs/audit.md)
+[Отчёт](docs/results.md) · [Рецензия](docs/review_v2.md) · [Эффекты](docs/robustness.md) · [Защита](docs/defense.md) · [Внешний корпус](docs/external_dataset.md)
+
+## Локальный запуск для Linux с Python 3.10
+
+В папке с experiment.py создайте отдельное окружение Python 3.12. Если uv уже установлен, первую команду пропустите. Для первой установки нужен интернет.
+
+~~~bash
+python3 -m pip install --user uv
+~/.local/bin/uv venv --python 3.12 --seed .venv312
+source .venv312/bin/activate
+python -m pip install -r requirements.txt
+python -m backend.server
+~~~
+
+Откройте http://127.0.0.1:8000. Для следующих запусков достаточно активировать .venv312 и запустить сервер. В интерфейсе по умолчанию 105 запросов разработки Extended V2. Итоговые показатели доступны на отдельной странице. Для защиты используйте «Демонстрацию» и «Устойчивость и Recall». Внешняя серия F доступна как агрегаты, тексты MIRACL нужно загрузить отдельно.
+
+## Повторение
+
+~~~bash
+python -m unittest
+python experiment.py > results.csv
+python experiment.py --dataset extended_v2 --statistics
+python experiment.py --dataset extended_v2 --statistics --grid-search --benchmark --freeze
+python experiment.py --dataset extended_v2 --evaluate-test --frozen-config results/extended_v2/frozen.json
+python -m experiments.dataset_audit
+python -m experiments.challenge
+python -m experiments.scale
+~~~
+
+Здесь проверка использует опубликованный план. Для собственной фиксации подставьте путь к frozen.json из соответствующего каталога runs/ID. По умолчанию команда не оценивает test. Не используйте повторное чтение test для выбора модели. Файл фиксации привязан к исходному коду, данным и версиям зависимостей.
+
+Команда `python -m experiments.diagnostics` заново формирует results/audit/research.json. Запускайте в отдельной копии проекта после подготовки MIRACL, иначе серия F будет отсутствовать в новом файле. [Слепая разметка](docs/annotation.md), [статистика](docs/statistical_validation.md), [ограничения](docs/limitations.md).
+
+Для проверки интерфейса при работающем сервере установите отдельно playwright, выполните `python -m playwright install chromium`, затем `python scripts/smoke.py`. Если есть своя сборка Chromium, задайте переменную CHROMIUM. В рабочей версии Playwright не нужен.
+
 
 ## Цель и гипотезы
 
@@ -54,7 +87,7 @@ BM25 суммирует вклады уникальных терминов. Ре
 
 [Архитектурная схема и API](docs/architecture.md).
 
-## Результаты и ограничения
+## Результаты и ограничения первого этапа
 
 На исходных 24 запросах nDCG@5 маски 11 составила 0,9884. На 70 синтетических запросах разработки лидирует та же маска. На 30 отложенных запросах nDCG@5 составила 0,7168 против 0,0994 у базы. Для разности 95% интервал [0,5181, 0,7047]. Настройка параметров не показала дополнительной пользы. Пример потери — «поиск в массиве» в исходной коллекции.
 

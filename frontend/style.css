@@ -303,3 +303,89 @@ figure rect:hover {
     font-size: 24px;
   }
 }
+:root {
+  --space: 16px;
+  --radius: 12px;
+  --size: 15px;
+  --border: 1px solid var(--line);
+  --shadow: 0 3px 14px #10275a08;
+  --focus: #b45309;
+}
+section,
+article {
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+nav button {
+  padding: 9px 8px;
+  font-size: 14px;
+}
+#panel {
+  gap: var(--space);
+  font-size: var(--size);
+}
+.research svg {
+  max-width: 880px;
+  min-width: 670px;
+}
+.research text {
+  font-size: 12px;
+}
+h3 {
+  margin-top: 10px;
+}
+#rows {
+  max-height: 58vh;
+  overflow: auto;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+}
+#demoOut,
+#hold {
+  display: grid;
+  gap: var(--space);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1100px) and (max-height: 810px) {
+  main {
+    padding-top: 14px;
+  }
+  header {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+  aside h2 {
+    margin-bottom: 12px;
+  }
+  #panel {
+    gap: 10px;
+  }
+  section {
+    padding: 14px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  nav button {
+    padding: 7px;
+  }
+}
+@media (max-width: 1050px) {
+  nav button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

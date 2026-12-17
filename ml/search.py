@@ -71,6 +71,18 @@ class BM25:
         norm = sqrt(sum(v * v for v in weights.values()))
         return {t: v / norm for t, v in weights.items()}
 
+    def rank_grid(self, query: str, k1: float, b: float) -> list:
+        """Повторно используем postings. Только BM25, веса считаются для кандидатов."""
+        if self.algorithm != "BM25" or not 0 <= b <= 1 or k1 <= 0 or not isfinite(k1):
+            raise ValueError("Параметры сетки")
+        scores = Counter()
+        for t in self.query(query):
+            idf = self.idf(t)
+            for i, (f, _) in self.index.get(t, {}).items():
+                norm = k1 * (1 - b + b * self.lengths[i] / self.avg)
+                scores[i] += idf * f * (k1 + 1) / (f + norm)
+        return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
     def rank(self, query: str) -> list:
         scores = Counter()
         for t, x in self.query(query).items():

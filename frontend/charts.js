@@ -1,4 +1,4 @@
-export function charts(node, r, m, page) {
+export function charts(node, r, m, page, held) {
   node.innerHTML = "";
   const names = r.rows.map((x) => "Маска " + x.mask);
   const palette = ["#2563eb", "#059669", "#c46b15"];
@@ -19,6 +19,14 @@ export function charts(node, r, m, page) {
       description +
       "</p><button>Скачать SVG</button>";
     node.append(el);
+    const alt = document.createElement("details");
+    alt.innerHTML = "<summary>Текстовые данные</summary>";
+    for (const item of el.querySelectorAll("svg title")) {
+      const line = document.createElement("p");
+      line.textContent = item.textContent;
+      alt.append(line);
+    }
+    el.append(alt);
     el.querySelector("button").onclick = () => {
       const cloned = el.querySelector("svg").cloneNode(true);
       cloned.setAttribute("style", "background:white;font:13px sans-serif");
@@ -101,7 +109,7 @@ export function charts(node, r, m, page) {
   const byMask = r.rows.map((x) => x[m]);
   if (page === 0 || page === 4)
     bars(
-      "Качество · " + m + "@5",
+      "Качество · " + m + "@" + r.k,
       names,
       byMask,
       "Длина полосы показывает среднее по запросам. Больше — лучше.",
@@ -119,7 +127,7 @@ export function charts(node, r, m, page) {
       "Метрики по маскам",
       names,
       r.rows.map((x) => keys.map((k) => x[k])),
-      "Значения @5. Легенда под диаграммой.",
+      "Значения @" + r.k + ". Легенда под диаграммой.",
       keys,
     );
     const vals = r.per[r.best].map((x) => x[m]);
@@ -152,7 +160,7 @@ export function charts(node, r, m, page) {
       "Изменение " + m + " при увеличении глубины выдачи.",
       ["База", "Лидер"],
     );
-    let svg = text(3, 18, m + " @5") + text(300, 248, "Время поиска, мс");
+    let svg = text(3, 18, m + " @" + r.k) + text(300, 248, "Время поиска, мс");
     const limit = Math.max(...r.rows.map((x) => x.ms));
     for (let j = 0; j <= 4; j++)
       svg +=
@@ -179,6 +187,19 @@ export function charts(node, r, m, page) {
       260,
     );
   }
+  function interval(i, j) {
+    const item = r.interactions.find(
+      (z) =>
+        z.metric === m &&
+        z.name ===
+          [effects[Math.min(i, j)].name, effects[Math.max(i, j)].name].join(
+            " × ",
+          ),
+    );
+    return item?.ci
+      ? " · 95% " + item.ci.join(" … ")
+      : " · интервал в разделе устойчивости для nDCG";
+  }
   function heat(title, ys, xs, value, desc) {
     let svg = "";
     xs.forEach((x, j) => (svg += text(107 + j * 81, 18, x)));
@@ -194,7 +215,7 @@ export function charts(node, r, m, page) {
             77,
             34,
             v < 0 ? "#b91c1c" : "#1d4ed8",
-            x + " × " + y + " " + v,
+            x + " × " + y + " " + v + (page === 5 ? interval(i, j) : ""),
           ).replace(
             " rx",
             ' opacity="' +
@@ -233,6 +254,19 @@ export function charts(node, r, m, page) {
         "Золотой отрезок — парный бутстреп для среднего эффекта.",
         [m],
         effects.map((e) => e.ci),
+      );
+  }
+  if (page === 11) {
+    const pairs = Object.entries(held.data.scores).filter(([, x]) =>
+      held.dev(x),
+    );
+    if (pairs.length)
+      bars(
+        "nDCG@" + r.k,
+        pairs.map(([key]) => held.labels[key]),
+        pairs.map(([, x]) => [held.dev(x).nDCG, x.nDCG]),
+        "Одни настройки, разные запросы.",
+        ["Разработка", "Итог"],
       );
   }
   if (page === 7) {

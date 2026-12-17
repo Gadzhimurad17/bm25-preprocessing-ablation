@@ -11,7 +11,7 @@ from ml.preprocessing import Config
 
 from .repository import ROOT, dataset
 from .schemas import Name, Pair, Params
-from .service import SearchService, preprocess, search
+from .service import SearchService, execute, preprocess, search
 
 app = FastAPI(title="BM25 Lab")
 legacy = SearchService()
@@ -41,7 +41,8 @@ def datasets():
             queries=len(dataset(n).queries),
             meta=dataset(n).meta,
         )
-        for n in ["original", "extended", "external"]
+        for n in ["original", "extended", "extended_v2", "external", "miracl_ru"]
+        if (ROOT / "data" / n / "metadata.json").exists() or n == "original"
     ]
 
 
@@ -73,26 +74,78 @@ def compare(pair: Pair):
     return [search(pair.a), search(pair.b)]
 
 
-@lru_cache(3)
 def saved(name):
+    path = ROOT / "results" / name
+    signature = tuple((p.name, p.stat().st_mtime_ns) for p in sorted(path.glob("*.json")))
+    return _saved(name, dataset(name).checksum, signature)
+
+
+@lru_cache(6)
+def _saved(name, checksum, signature):
     ds = dataset(name)
     path = ROOT / "results" / name / "report.json"
     if not path.exists():
+        if name == "miracl_ru":
+            raise HTTPException(404, "Запустите CLI и сохраните results/miracl_ru")
         return study(ds, stats=True)
     r = json.loads(path.read_text("utf8"))
     if ds.checksum != r["checksum"]:
         raise HTTPException(409, "Изменился корпус. Пересчитайте отчёт.")
+    if r["k"] not in (1, 3, 5, 10, 20):
+        raise HTTPException(409, "Неизвестная глубина")
+    return r
+
+
+@app.get("/api/experiments/{name}/final")
+def final(name: Name):
+    r = saved(name)
+    path = ROOT / "results" / name / "report.json"
     test_path = path.with_name("test.json")
     if test_path.exists():
         test = json.loads(test_path.read_text("utf8"))
-        r["heldout"] = dict(
+        plan = json.loads(path.with_name("frozen.json").read_text("utf8"))
+        if plan["checksum"] != dataset(name).checksum or plan["k"] != r["k"]:
+            raise HTTPException(409, "Неверный план")
+        if set(test["results"]) != set(plan["runs"]) or any(
+            any(row[k] != v for k, v in plan["runs"][key].items())
+            for key, row in test["results"].items()
+        ):
+            raise HTTPException(409, "Параметры не совпадают")
+        return dict(
+            tests=test["tests"],
             count=len(test["queries"]),
             scores={
                 key: {m: row[m] for m in ["mask", "k1", "b", "nDCG", "MRR", "Recall"]}
                 for key, row in test["results"].items()
             },
         )
-    return r
+    return None
+
+
+@app.exception_handler(FileNotFoundError)
+async def missing(request, exc):
+    return JSONResponse({"detail": "Нет локальной коллекции. Проверьте подготовку данных."}, 404)
+
+
+@app.get("/api/colon")
+def colon():
+    from experiments.diagnostics import variant
+
+    ds = dataset("extended")
+    p = Params(q="очередь", mask=1, dataset="extended")
+    return [search(p), execute(p, variant(ds, "B"), True)]
+
+
+@app.get("/api/research")
+def research():
+    folder = ROOT / "results/audit"
+    return dict(
+        studies=json.loads((folder / "research.json").read_text("utf8")),
+        audit={
+            k: json.loads((folder / (k + ".json")).read_text("utf8"))
+            for k in ("extended", "extended_v2")
+        },
+    )
 
 
 @app.get("/api/experiments/{name}")

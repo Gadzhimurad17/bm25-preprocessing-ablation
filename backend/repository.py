@@ -112,8 +112,18 @@ def read_dataset(folder: Path) -> Dataset:
     )
 
 
-@lru_cache(3)
-def dataset(name: str) -> Dataset:
-    if name not in ("original", "extended", "external"):
-        raise ValueError("Неизвестный корпус")
+@lru_cache(8)
+def _cached(name, signature):
     return read_dataset(ROOT / "data" / name)
+
+
+def dataset(name: str) -> Dataset:
+    if name not in ("original", "extended", "external", "extended_v2", "miracl_ru"):
+        raise ValueError("Неизвестный корпус")
+    folder = ROOT / "data" / name
+    signature = tuple(
+        (p.name, p.stat().st_mtime_ns, p.stat().st_size)
+        for p in sorted(folder.iterdir())
+        if p.is_file()
+    )
+    return _cached(name, signature)

@@ -1,0 +1,150 @@
+{"id": "a097d1a90de315", "text": "первичный ключ таблицы", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "983d3c29fba4c7", "split": "test"}
+{"id": "f4f6da779266d2", "text": "стемминг русского языка", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "977354ee176d36", "split": "test"}
+{"id": "1581dc898e8a80", "text": "зачем нужна таблица страниц", "category": "Операционные системы", "difficulty": "сложный", "query_type": "деталь", "group": "ff6a5a0233ffea", "split": "test"}
+{"id": "17e7c9355e618b", "text": "как работает бутстреп", "category": "Статистика", "difficulty": "средний", "query_type": "тема", "group": "f0accf0c5a0b4f", "split": "development"}
+{"id": "d9040b62fe1b33", "text": "метод градиентного спуска", "category": "ИИ", "difficulty": "средний", "query_type": "тема", "group": "d904ab668e98fd", "split": "development"}
+{"id": "4a9c14766e358e", "text": "омонимия и контекст", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "fbe8da172ef6bd", "split": "development"}
+{"id": "503bdfc31a83b4", "text": "зачем ставят прокси для фильтрации", "category": "Веб", "difficulty": "сложный", "query_type": "деталь", "group": "48922cda7780c5", "split": "development"}
+{"id": "6e209a60d6f595", "text": "зачем брать наблюдения с возвращением", "category": "Статистика", "difficulty": "сложный", "query_type": "деталь", "group": "f0accf0c5a0b4f", "split": "development"}
+{"id": "19998425ead975", "text": "на что влияет приоритет потока", "category": "Операционные системы", "difficulty": "сложный", "query_type": "деталь", "group": "6b7f59fc41d5b1", "split": "test"}
+{"id": "5711473a0a1b22", "text": "откуда агент получает награду", "category": "ИИ", "difficulty": "сложный", "query_type": "деталь", "group": "9cd630bf09b7cc", "split": "development"}
+{"id": "204b8523a9e50a", "text": "искусственный нейрон", "category": "ИИ", "difficulty": "простой", "query_type": "тема", "group": "bcc3eba87c9238", "split": "development"}
+{"id": "f9bcd2df322bfa", "text": "HTTP/2 и потоки", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "d989bea0a5107d", "split": "test"}
+{"id": "a5ef3a422452b2", "text": "когда удаление предлогов вредит поиску", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "2a6ea2b33f66c9", "split": "development"}
+{"id": "9c87c840c43ccd", "text": "DNS по имени домена", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "a257c340797aa4", "split": "development"}
+{"id": "e339ec1c5bb394", "text": "зачем процессору кэш", "category": "Архитектура", "difficulty": "средний", "query_type": "тема", "group": "57195d64636ad5", "split": "test"}
+{"id": "7ef488edb0e08c", "text": "Как работает двоичный поиск?", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "6687ebd1d9c1f6", "split": "development"}
+{"id": "077fe21ec8ef9c", "text": "признаки переобучения модели", "category": "Машинное обучение", "difficulty": "средний", "query_type": "тема", "group": "9b37388bdb9293", "split": "test"}
+{"id": "51a0601d62b3fa", "text": "куки в браузере", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "c8eccba730e42e", "split": "development"}
+{"id": "d4b85422b4705d", "text": "как заменить реализацию без изменения клиента", "category": "Программирование", "difficulty": "сложный", "query_type": "деталь", "group": "3b628ca8b8b1df", "split": "development"}
+{"id": "ba1d56af01fde1", "text": "почему единицы дисперсии квадратные", "category": "Статистика", "difficulty": "сложный", "query_type": "деталь", "group": "05c730aa5e5ef3", "split": "development"}
+{"id": "b933094ddacc92", "text": "чем остановить рекурсивные вызовы", "category": "Программирование", "difficulty": "сложный", "query_type": "деталь", "group": "3a7feee8bbc60b", "split": "development"}
+{"id": "9742f34794be72", "text": "перцептрон это", "category": "ИИ", "difficulty": "простой", "query_type": "тема", "group": "bcc3eba87c9238", "split": "development"}
+{"id": "9568d56217326c", "text": "почему стали имеет два разбора", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "977354ee176d36", "split": "test"}
+{"id": "4dc139b6e15c07", "text": "обратного индекса устройство", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "238f01ed5b6b23", "split": "development"}
+{"id": "95d1c8b1f9e08a", "text": "очередь FIFO", "category": "Алгоритмы", "difficulty": "простой", "query_type": "тема", "group": "ec2825604d15b9", "split": "development"}
+{"id": "45fced307d65d2", "text": "интерфейс в программировании", "category": "Программирование", "difficulty": "средний", "query_type": "тема", "group": "3b628ca8b8b1df", "split": "development"}
+{"id": "0232c9ca67773b", "text": "взаимное исключение мьютекс", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "528f77ddffd4a8", "split": "test"}
+{"id": "2da345a7fbc73f", "text": "среднее арифметическое", "category": "Статистика", "difficulty": "простой", "query_type": "тема", "group": "56f2eb7089ffe4", "split": "test"}
+{"id": "6c47e756eb0dcb", "text": "адресная шина", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "ae6a7d33027e9c", "split": "development"}
+{"id": "76047fb50072c1", "text": "соединение таблиц SQL JOIN", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "d9b276d3326823", "split": "development"}
+{"id": "afd1a8c087b8ee", "text": "почему дерево индекса невысокое", "category": "Базы данных", "difficulty": "сложный", "query_type": "деталь", "group": "09e08d54e93d49", "split": "development"}
+{"id": "4e9f948cc4fbda", "text": "полнота поиска Recall", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "e47627b9cec5b7", "split": "development"}
+{"id": "5d25f710b809a0", "text": "зачем нужна подкачка", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "ff6a5a0233ffea", "split": "test"}
+{"id": "9e68edec1d0140", "text": "регистры процессора", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "57195d64636ad5", "split": "test"}
+{"id": "ed246a6219ad0e", "text": "как DHCP выдаёт адреса", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "a257c340797aa4", "split": "development"}
+{"id": "c93083027f09e9", "text": "CSS стили", "category": "Веб", "difficulty": "простой", "query_type": "тема", "group": "acbc95e4eae58e", "split": "development"}
+{"id": "56e476a1274426", "text": "что такое биграммы", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "d19c069d762a09", "split": "development"}
+{"id": "10e26c5c920430", "text": "ковариация величин", "category": "Статистика", "difficulty": "простой", "query_type": "тема", "group": "3d81d64e7009c7", "split": "test"}
+{"id": "353ff23b388701", "text": "преобразование виртуальных адресов", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "ff6a5a0233ffea", "split": "test"}
+{"id": "77b6b950f340b4", "text": "какой порядок у стека", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "ec2825604d15b9", "split": "development"}
+{"id": "3f6315b1849d36", "text": "маршрутизация между сетями", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "c2e7cbe40a3469", "split": "development"}
+{"id": "63ab792272c835", "text": "кратчайший путь без весов", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "деталь", "group": "8c87b477fc360c", "split": "test"}
+{"id": "368c5d638c62e9", "text": "почему растёт ошибка на новых данных", "category": "Машинное обучение", "difficulty": "сложный", "query_type": "деталь", "group": "9b37388bdb9293", "split": "test"}
+{"id": "5ef95b1106e231", "text": "семафор для ограничения параллелизма", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "528f77ddffd4a8", "split": "test"}
+{"id": "247b679afccdac", "text": "нормализация nDCG", "category": "Информационный поиск", "difficulty": "простой", "query_type": "тема", "group": "62622916d82323", "split": "development"}
+{"id": "606943ee5bed68", "text": "как цикл событий обрабатывает ввод", "category": "Веб", "difficulty": "сложный", "query_type": "деталь", "group": "5dfef2328cd764", "split": "development"}
+{"id": "d4a3bacd96a68e", "text": "политика агента", "category": "ИИ", "difficulty": "простой", "query_type": "тема", "group": "9cd630bf09b7cc", "split": "development"}
+{"id": "680481fb6ad7fa", "text": "зачем нужен свободный член", "category": "Машинное обучение", "difficulty": "сложный", "query_type": "деталь", "group": "87187260d9c96c", "split": "development"}
+{"id": "1fa837630621ef", "text": "Как обходить граф в ширину?", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "8c87b477fc360c", "split": "test"}
+{"id": "9794e014d89ebf", "text": "что делает коммутатор", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "c2e7cbe40a3469", "split": "development"}
+{"id": "e572dea0dc2005", "text": "как вычисляется TF-IDF", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "a60a58ea12a57e", "split": "development"}
+{"id": "f2cb685670ffa4", "text": "как пересчитываются центры кластеров", "category": "Машинное обучение", "difficulty": "сложный", "query_type": "деталь", "group": "ed1897d832da01", "split": "development"}
+{"id": "cb2f525141785e", "text": "регуляризация весов", "category": "Машинное обучение", "difficulty": "простой", "query_type": "тема", "group": "9b37388bdb9293", "split": "test"}
+{"id": "8fcce30e85f3a6", "text": "где кэшируется ответ DNS", "category": "Сети", "difficulty": "сложный", "query_type": "деталь", "group": "a257c340797aa4", "split": "development"}
+{"id": "3c348ae600b81b", "text": "обход в глубину", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "8c87b477fc360c", "split": "test"}
+{"id": "fd9f1e1658e6df", "text": "какова роль функции активации", "category": "ИИ", "difficulty": "сложный", "query_type": "деталь", "group": "bcc3eba87c9238", "split": "development"}
+{"id": "77977e2b7ce8f3", "text": "как передаётся идентификатор сессии", "category": "Веб", "difficulty": "сложный", "query_type": "деталь", "group": "c8eccba730e42e", "split": "development"}
+{"id": "facb4540cb94a8", "text": "мультиплексирование запросов", "category": "Сети", "difficulty": "сложный", "query_type": "деталь", "group": "d989bea0a5107d", "split": "test"}
+{"id": "6967e5a57c71ff", "text": "как ограничить пул соединений", "category": "Операционные системы", "difficulty": "сложный", "query_type": "деталь", "group": "528f77ddffd4a8", "split": "test"}
+{"id": "ef4114830ed45a", "text": "параметр k1 в BM25", "category": "Информационный поиск", "difficulty": "сложный", "query_type": "деталь", "group": "a60a58ea12a57e", "split": "development"}
+{"id": "5718e6c9e4f0a3", "text": "как вычислить MRR", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "62622916d82323", "split": "development"}
+{"id": "bb404f3c38d9d9", "text": "Зачем нужна транзакция?", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "7dd171c906606f", "split": "test"}
+{"id": "2e6035af1f7993", "text": "ограничить выборку условием", "category": "Базы данных", "difficulty": "сложный", "query_type": "деталь", "group": "d9b276d3326823", "split": "development"}
+{"id": "08da162f635b21", "text": "как объединить отсортированные массивы", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "деталь", "group": "b1ae877ce7cd4e", "split": "development"}
+{"id": "baccf54b018f59", "text": "изоляция памяти процессов", "category": "Операционные системы", "difficulty": "сложный", "query_type": "деталь", "group": "fdd1c30d871cae", "split": "development"}
+{"id": "585a87c594abdb", "text": "от чего зависит ширина передачи", "category": "Архитектура", "difficulty": "сложный", "query_type": "деталь", "group": "ae6a7d33027e9c", "split": "development"}
+{"id": "90c28ac80eac53", "text": "принцип ранжирования BM25", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "a60a58ea12a57e", "split": "development"}
+{"id": "4e23012fee67ca", "text": "линейная регрессия для прогноза", "category": "Машинное обучение", "difficulty": "средний", "query_type": "тема", "group": "87187260d9c96c", "split": "development"}
+{"id": "a03f064d0e03c8", "text": "постоянное запоминающее устройство", "category": "Архитектура", "difficulty": "средний", "query_type": "тема", "group": "d01da6392a589f", "split": "development"}
+{"id": "a4b331a8ed47a9", "text": "как устроена рекурсия", "category": "Программирование", "difficulty": "средний", "query_type": "тема", "group": "3a7feee8bbc60b", "split": "development"}
+{"id": "dfb35ed0776e25", "text": "словоформа существительного", "category": "Обработка языка", "difficulty": "простой", "query_type": "тема", "group": "c7422631772524", "split": "development"}
+{"id": "fec09cb2a2072b", "text": "случайный лес", "category": "Машинное обучение", "difficulty": "простой", "query_type": "тема", "group": "6b1d5fb249454d", "split": "test"}
+{"id": "5b271a49aac586", "text": "доказывает ли корреляция причинность", "category": "Статистика", "difficulty": "сложный", "query_type": "деталь", "group": "3d81d64e7009c7", "split": "test"}
+{"id": "4280e441583417", "text": "как работает внешний ключ", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "983d3c29fba4c7", "split": "test"}
+{"id": "c63c7d6e5d26f0", "text": "как выбирать длину шага оптимизации", "category": "ИИ", "difficulty": "сложный", "query_type": "деталь", "group": "d904ab668e98fd", "split": "development"}
+{"id": "0cf833b75f346f", "text": "что делает опорный элемент в quicksort", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "b1ae877ce7cd4e", "split": "development"}
+{"id": "b123dded39fa58", "text": "ОЗУ компьютера", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "d01da6392a589f", "split": "development"}
+{"id": "317f14a14e4d03", "text": "влияет ли второй ответ на MRR", "category": "Информационный поиск", "difficulty": "сложный", "query_type": "деталь", "group": "62622916d82323", "split": "development"}
+{"id": "789917626b6444", "text": "токенизация технического текста", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "6e6c2dee1a768e", "split": "development"}
+{"id": "79ff370caf198d", "text": "как предсказывается следующий токен", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "d19c069d762a09", "split": "development"}
+{"id": "b6c9810397f9fb", "text": "перестановочный тест", "category": "Статистика", "difficulty": "простой", "query_type": "тема", "group": "f0accf0c5a0b4f", "split": "development"}
+{"id": "88da49d361b706", "text": "точность поиска Precision", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "e47627b9cec5b7", "split": "development"}
+{"id": "8cc478cc7d163d", "text": "C# и платформа", "category": "Программирование", "difficulty": "средний", "query_type": "тема", "group": "26ed6e1d742458", "split": "development"}
+{"id": "4564af2fc2fd26", "text": "Линейный поиск в массиве", "category": "Алгоритмы", "difficulty": "средний", "query_type": "тема", "group": "6687ebd1d9c1f6", "split": "development"}
+{"id": "65366068098d9a", "text": "как дерево решений выбирает ответ", "category": "Машинное обучение", "difficulty": "средний", "query_type": "тема", "group": "6b1d5fb249454d", "split": "test"}
+{"id": "3d937cdd661ba7", "text": "структура страницы HTML", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "acbc95e4eae58e", "split": "development"}
+{"id": "6e0852955295cd", "text": "поиск фразы по позициям слов", "category": "Информационный поиск", "difficulty": "средний", "query_type": "тема", "group": "238f01ed5b6b23", "split": "development"}
+{"id": "98ac29d31a9658", "text": "шина данных", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "ae6a7d33027e9c", "split": "development"}
+{"id": "b0278b05eb2c21", "text": "зачем сортировать массив перед поиском", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "деталь", "group": "6687ebd1d9c1f6", "split": "development"}
+{"id": "b1be9bbffbcbaf", "text": "допускается ли NULL в primary key", "category": "Базы данных", "difficulty": "сложный", "query_type": "деталь", "group": "983d3c29fba4c7", "split": "test"}
+{"id": "08482be9a98d80", "text": "почему regex теряет C++", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "6e6c2dee1a768e", "split": "development"}
+{"id": "b0a5cc6b2a5816", "text": "B-tree в базе данных", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "09e08d54e93d49", "split": "development"}
+{"id": "4490351cd98502", "text": "REST API и ресурсы", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "5dfef2328cd764", "split": "development"}
+{"id": "9abb9572495b45", "text": "как работает хеш-индекс", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "09e08d54e93d49", "split": "development"}
+{"id": "dd186de3e46574", "text": "платформа .NET", "category": "Программирование", "difficulty": "простой", "query_type": "тема", "group": "986015c8a8130d", "split": "development"}
+{"id": "a9a047452bdba8", "text": "обратное распространение ошибки", "category": "ИИ", "difficulty": "средний", "query_type": "тема", "group": "d904ab668e98fd", "split": "development"}
+{"id": "f1f1b96bbb56b0", "text": "как реализовать отмену действий", "category": "Алгоритмы", "difficulty": "сложный", "query_type": "деталь", "group": "ec2825604d15b9", "split": "development"}
+{"id": "239e8c49363bc9", "text": "минимакс для игры", "category": "ИИ", "difficulty": "средний", "query_type": "тема", "group": "1394a525ef309e", "split": "test"}
+{"id": "af8f7b90cfa945", "text": "SQL-запрос для выбора строк", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "d9b276d3326823", "split": "development"}
+{"id": "28118534c1d4d2", "text": "кластеризация k-means", "category": "Машинное обучение", "difficulty": "простой", "query_type": "тема", "group": "ed1897d832da01", "split": "development"}
+{"id": "ad6c316bff21e8", "text": "как выбирается маршрут пакета", "category": "Сети", "difficulty": "сложный", "query_type": "деталь", "group": "c2e7cbe40a3469", "split": "development"}
+{"id": "992075f18a65f0", "text": "Node.js на сервере", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "5dfef2328cd764", "split": "development"}
+{"id": "3ff53e81159697", "text": "частотный словарь корпуса", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "2a6ea2b33f66c9", "split": "development"}
+{"id": "cbe3a2218f4866", "text": "предсказание переходов", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "def4af7c962667", "split": "development"}
+{"id": "0e694a920a0cde", "text": "размер словаря токенов", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "c7422631772524", "split": "development"}
+{"id": "86568d5299014d", "text": "эвристика поиска", "category": "ИИ", "difficulty": "простой", "query_type": "тема", "group": "1394a525ef309e", "split": "test"}
+{"id": "b25ea1c448e713", "text": "итерация цикла", "category": "Программирование", "difficulty": "простой", "query_type": "тема", "group": "3a7feee8bbc60b", "split": "development"}
+{"id": "3a71fdbd14309c", "text": "как работает лемматизация", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "977354ee176d36", "split": "test"}
+{"id": "ed736a79c91c8b", "text": "постоянное соединение HTTP/1.1", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "d989bea0a5107d", "split": "test"}
+{"id": "cbe14ee94db336", "text": "конвейер команд", "category": "Архитектура", "difficulty": "простой", "query_type": "тема", "group": "def4af7c962667", "split": "development"}
+{"id": "19aac33ecd7ee4", "text": "как найти медиану", "category": "Статистика", "difficulty": "средний", "query_type": "тема", "group": "56f2eb7089ffe4", "split": "test"}
+{"id": "5fb3d5cc38d1ec", "text": "C++ язык", "category": "Программирование", "difficulty": "простой", "query_type": "тема", "group": "26ed6e1d742458", "split": "development"}
+{"id": "3f57d05073bc5e", "text": "наследование классов", "category": "Программирование", "difficulty": "простой", "query_type": "тема", "group": "3b628ca8b8b1df", "split": "development"}
+{"id": "a486172341416f", "text": "вероятностная языковая модель", "category": "Обработка языка", "difficulty": "средний", "query_type": "тема", "group": "d19c069d762a09", "split": "development"}
+{"id": "c8c4a094018b8a", "text": "влияние выбросов на среднее", "category": "Статистика", "difficulty": "сложный", "query_type": "деталь", "group": "56f2eb7089ffe4", "split": "test"}
+{"id": "9d3dbc6240f7c6", "text": "что будет с оперативной памятью без питания", "category": "Архитектура", "difficulty": "сложный", "query_type": "деталь", "group": "d01da6392a589f", "split": "development"}
+{"id": "9629ee4dbd7019", "text": "как RAII освобождает ресурсы", "category": "Программирование", "difficulty": "сложный", "query_type": "деталь", "group": "26ed6e1d742458", "split": "development"}
+{"id": "b4ea24a8f43737", "text": "что изменилось в Python 3.12", "category": "Программирование", "difficulty": "средний", "query_type": "тема", "group": "986015c8a8130d", "split": "development"}
+{"id": "37669af841b8c3", "text": "локальное хранилище браузера", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "c8eccba730e42e", "split": "development"}
+{"id": "eb48c883e40ea0", "text": "что увеличивает размер словаря", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "c7422631772524", "split": "development"}
+{"id": "1649df768f010d", "text": "где хранятся частоты терминов", "category": "Информационный поиск", "difficulty": "сложный", "query_type": "деталь", "group": "238f01ed5b6b23", "split": "development"}
+{"id": "4623d284bf881c", "text": "как TCP обеспечивает доставку", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "0ee44e96926149", "split": "test"}
+{"id": "655190f537226b", "text": "для чего нужны заголовки HTML", "category": "Веб", "difficulty": "сложный", "query_type": "деталь", "group": "acbc95e4eae58e", "split": "development"}
+{"id": "e35c6142f4e020", "text": "дисперсия случайной величины", "category": "Статистика", "difficulty": "средний", "query_type": "тема", "group": "05c730aa5e5ef3", "split": "development"}
+{"id": "2caa240c14f000", "text": "есть ли гарантия доставки UDP", "category": "Сети", "difficulty": "средний", "query_type": "тема", "group": "0ee44e96926149", "split": "test"}
+{"id": "8b725faf3d47d4", "text": "распределение нагрузки по серверам", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "48922cda7780c5", "split": "development"}
+{"id": "89deb693a00384", "text": "плотностная кластеризация DBSCAN", "category": "Машинное обучение", "difficulty": "средний", "query_type": "тема", "group": "ed1897d832da01", "split": "development"}
+{"id": "d39a3364598228", "text": "коэффициент корреляции", "category": "Статистика", "difficulty": "простой", "query_type": "тема", "group": "3d81d64e7009c7", "split": "test"}
+{"id": "a6c2656ef5bd64", "text": "из-за чего простаивает конвейер", "category": "Архитектура", "difficulty": "сложный", "query_type": "деталь", "group": "def4af7c962667", "split": "development"}
+{"id": "357f65d380d55c", "text": "как различить значения слова ключ", "category": "Обработка языка", "difficulty": "сложный", "query_type": "деталь", "group": "fbe8da172ef6bd", "split": "development"}
+{"id": "4b4e82456113d3", "text": "что делает ROLLBACK", "category": "Базы данных", "difficulty": "сложный", "query_type": "деталь", "group": "7dd171c906606f", "split": "test"}
+{"id": "931e60a52e3e15", "text": "как ускорить перебор состояний", "category": "ИИ", "difficulty": "сложный", "query_type": "деталь", "group": "1394a525ef309e", "split": "test"}
+{"id": "cfc0e1d941ce63", "text": "потоки одного процесса", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "fdd1c30d871cae", "split": "development"}
+{"id": "7b96a84d2d3360", "text": "вероятность класса в логистической регрессии", "category": "Машинное обучение", "difficulty": "средний", "query_type": "тема", "group": "87187260d9c96c", "split": "development"}
+{"id": "c4de21679e3ba6", "text": "Сортировка слиянием", "category": "Алгоритмы", "difficulty": "простой", "query_type": "тема", "group": "b1ae877ce7cd4e", "split": "development"}
+{"id": "43b67783acccdb", "text": "блокировка строк при записи", "category": "Базы данных", "difficulty": "средний", "query_type": "тема", "group": "7dd171c906606f", "split": "test"}
+{"id": "84ef5756605b40", "text": "что происходит при промахе кэша", "category": "Архитектура", "difficulty": "сложный", "query_type": "деталь", "group": "57195d64636ad5", "split": "test"}
+{"id": "08d62cf766c1e2", "text": "процесс в операционной системе", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "fdd1c30d871cae", "split": "development"}
+{"id": "9001ab4c085f7d", "text": "планировщик задач", "category": "Операционные системы", "difficulty": "простой", "query_type": "тема", "group": "6b7f59fc41d5b1", "split": "test"}
+{"id": "f52c52a0ffe8aa", "text": "среднеквадратическое отклонение", "category": "Статистика", "difficulty": "простой", "query_type": "тема", "group": "05c730aa5e5ef3", "split": "development"}
+{"id": "076e16fa5ef56a", "text": "агент в обучении с подкреплением", "category": "ИИ", "difficulty": "средний", "query_type": "тема", "group": "9cd630bf09b7cc", "split": "development"}
+{"id": "e257d6064aeacb", "text": "квант времени процессора", "category": "Операционные системы", "difficulty": "средний", "query_type": "тема", "group": "6b7f59fc41d5b1", "split": "test"}
+{"id": "d3441a0ed6a14e", "text": "границы предложений", "category": "Обработка языка", "difficulty": "простой", "query_type": "тема", "group": "6e6c2dee1a768e", "split": "development"}
+{"id": "531cc7da882df9", "text": "фильтрация стоп-слов", "category": "Обработка языка", "difficulty": "простой", "query_type": "тема", "group": "2a6ea2b33f66c9", "split": "development"}
+{"id": "e496cd258a654d", "text": "знаменатель Precision@5", "category": "Информационный поиск", "difficulty": "сложный", "query_type": "деталь", "group": "e47627b9cec5b7", "split": "development"}
+{"id": "00cb71eec3510c", "text": "синонимия", "category": "Обработка языка", "difficulty": "простой", "query_type": "тема", "group": "fbe8da172ef6bd", "split": "development"}
+{"id": "a34ece4f48bf75", "text": "потеря сегментов TCP", "category": "Сети", "difficulty": "сложный", "query_type": "деталь", "group": "0ee44e96926149", "split": "test"}
+{"id": "040d047fbf03db", "text": "где хранится прогноз дерева", "category": "Машинное обучение", "difficulty": "сложный", "query_type": "деталь", "group": "6b1d5fb249454d", "split": "test"}
+{"id": "3d9611a13bdff9", "text": "прокси и клиент", "category": "Веб", "difficulty": "средний", "query_type": "тема", "group": "48922cda7780c5", "split": "development"}
+{"id": "4ee8081fcaf6cf", "text": "что исполняет управляемый код", "category": "Программирование", "difficulty": "сложный", "query_type": "деталь", "group": "986015c8a8130d", "split": "development"}

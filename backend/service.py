@@ -10,7 +10,7 @@ from .schemas import Params
 
 
 @lru_cache(6)
-def index(name, checksum, c, k1, b, algo):
+def index(name, checksum, c, k1, b, algo, version):
     return BM25({i: v["text"] for i, v in dataset(name).docs.items()}, c, k1, b, algo)
 
 
@@ -39,13 +39,20 @@ def preprocess(p: Params):
 
 
 def search(p: Params):
-    ds = dataset(p.dataset)
+    return execute(p, dataset(p.dataset))
+
+
+def execute(p, ds, modified=False):
     c, steps = prepare(p)
-    model = index(ds.name, ds.checksum, c, p.k1, p.b, p.algorithm)
+    model = (
+        BM25({i: d["text"] for i, d in ds.docs.items()}, c, p.k1, p.b, p.algorithm)
+        if modified
+        else index(ds.name, ds.checksum, c, p.k1, p.b, p.algorithm, "pipeline-2")
+    )
     start = perf_counter()
     ranking = model.rank(p.q)
     elapsed = 1000 * (perf_counter() - start)
-    labels = next((ds.labels[q["id"]] for q in ds.queries if q["text"] == p.q), None)
+    labels = next((ds.labels[q["id"]] for q in ds.select() if q["text"] == p.q), None)
     results = []
     for i, s in ranking[: p.k]:
         d = ds.docs[i]
@@ -62,7 +69,22 @@ def search(p: Params):
                 grade=labels.get(i, 0) if labels is not None else None,
             )
         )
+    missed = []
+    if labels is not None:
+        pos = {i: n for n, (i, _) in enumerate(ranking, 1)}
+        for i, g in labels.items():
+            if g > 0 and pos.get(i, p.k + 1) > p.k:
+                missed.append(
+                    dict(
+                        id=i,
+                        title=ds.docs[i]["title"],
+                        reason=f"Позиция {pos[i]} ниже K" if i in pos else "Нет общих токенов",
+                    )
+                )
     return dict(
+        missed=missed,
+        total=len(ranking),
+        unknown=[w for w in steps["tokens"] if w not in model.df],
         tokens=steps["tokens"],
         steps=steps,
         ms=elapsed,

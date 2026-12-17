@@ -93,13 +93,16 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
         if stats:
             holm(family)
         for (x, a), (y, bit) in combinations(BITS.items(), 2):
+            delta = [contrast(v, a, bit) for v in values]
             interactions.append(
                 dict(
                     metric=m,
                     name=x + " × " + y,
-                    mean=mean(contrast(v, a, bit) for v in values),
+                    **(paired(delta, groups, 0, seed) if stats else dict(mean=mean(delta))),
                 )
             )
+        if stats:
+            holm(interactions[-6:])
     if stats:
         for mask in range(1, 16):
             comparisons.append(
@@ -131,13 +134,29 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
         for mask in range(16):
             for x in (0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.5):
                 for y in (0, 0.25, 0.5, 0.75, 1.0):
-                    model = BM25(docs, mask, x, y)
-                    vals = [measure(model.rank(q["text"]), ds.labels[q["id"]], k) for q in qs]
+                    model = models[mask]
+                    vals = [
+                        measure(model.rank_grid(q["text"], x, y), ds.labels[q["id"]], k) for q in qs
+                    ]
                     gridrows.append(dict(mask=mask, k1=x, b=y, **average(vals)))
     algorithms = []
+    algo_pairs = []
     for algo in ("Boolean", "TF-IDF", "BM25"):
         s, t = score(BM25(docs, 11, k1, b, algo), ds, qs, k, 3)
+        if algo != "BM25" and stats:
+            algo_pairs.append(
+                dict(
+                    algorithm=algo,
+                    **paired(
+                        [u["nDCG"] - v["nDCG"] for u, v in zip(s, per[11])],
+                        groups,
+                        rows[11]["nDCG"],
+                        seed,
+                    ),
+                )
+            )
         algorithms.append(dict(algorithm=algo, **average(s), **t))
+    holm(algo_pairs)
     extras = []
     for opts in [
         dict(tokenizer="tech"),
@@ -176,6 +195,7 @@ def study(ds, k=5, seed=42, stats=False, grid=False, benchmark=False, k1=1.5, b=
         grid=gridrows,
         curves=curves,
         algorithms=algorithms,
+        algorithm_tests=algo_pairs,
         extras=extras,
         paths=paths,
         seconds=perf_counter() - start,

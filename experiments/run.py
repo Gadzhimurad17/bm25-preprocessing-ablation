@@ -1,5 +1,6 @@
 import argparse
 import csv
+import hashlib
 import json
 import logging
 import platform
@@ -27,11 +28,36 @@ def tabulate(path, rows):
         writer.writerows(rows)
 
 
+def fingerprint():
+    h = hashlib.sha256()
+    for folder in ["ml", "experiments", "backend"]:
+        for p in sorted((ROOT / folder).glob("*.py")):
+            h.update(p.read_text("utf8").encode())
+    return h.hexdigest()
+
+
+def seal(plan):
+    return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+
+
+def validate(plan, ds, cfg):
+    if (
+        plan.get("seal") != seal({k: v for k, v in plan.items() if k != "seal"})
+        or plan["dataset"] != ds.name
+        or plan["checksum"] != ds.checksum
+        or plan["version"] != ds.meta.get("version")
+        or any(plan[k] != cfg[k] for k in ("code", "dependencies"))
+    ):
+        raise ValueError("Повреждён план или изменились данные, код или зависимости")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path)
     parser.add_argument(
-        "--dataset", choices=["original", "extended", "external"], default="original"
+        "--dataset",
+        choices=["original", "extended", "external", "extended_v2", "miracl_ru"],
+        default="original",
     )
     parser.add_argument("--export", type=Path, default=ROOT / "runs")
     parser.add_argument("--k", type=int, choices=KS, default=5)
@@ -40,6 +66,10 @@ def main():
     parser.add_argument("--b", type=float, default=0.75)
     for flag in ["statistics", "benchmark", "grid-search", "all-configs"]:
         parser.add_argument("--" + flag, action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--freeze", action="store_true")
+    mode.add_argument("--evaluate-test", action="store_true")
+    parser.add_argument("--frozen-config", type=Path)
     args, _ = parser.parse_known_args()
     if args.config:
         cfg = json.loads(args.config.read_text("utf8"))
@@ -59,7 +89,11 @@ def main():
         ).strip()
     except (OSError, subprocess.CalledProcessError):
         commit = None
-    cfg = {k: v for k, v in vars(a).items() if k not in ("config", "export")}
+    cfg = {
+        k: v
+        for k, v in vars(a).items()
+        if k not in ("config", "export", "frozen_config", "evaluate_test", "freeze")
+    }
     cfg.update(
         id=run,
         python=platform.python_version(),
@@ -74,15 +108,48 @@ def main():
         masks=list(range(16)),
         reps=10000 if a.statistics else 0,
     )
+    cfg["base_revision"] = (ROOT / "SOURCE_REVISION").read_text().strip()
+    cfg["code"] = fingerprint()
+    if cfg["commit"] is None:
+        cfg["commit"] = cfg["base_revision"]
+        cfg["commit_scope"] = "base snapshot + code fingerprint"
+    if a.evaluate_test:
+        if (
+            not a.frozen_config
+            or a.grid_search
+            or a.statistics
+            or a.config
+            or any(
+                arg.split("=")[0]
+                in ("--k", "--b", "--k1", "--seed", "--benchmark", "--all-configs")
+                for arg in sys.argv
+            )
+        ):
+            parser.error("Используйте --evaluate-test --frozen-config PATH без подбора")
+        plan = json.loads(a.frozen_config.read_text("utf8"))
+        validate(plan, ds, cfg)
+        save(out / "config.json", plan)
+        result = heldout(ds, plan, plan["seed"])
+        save(out / "test.json", result)
+        logging.warning("Оценка %s", out)
+        return
+    if a.frozen_config:
+        parser.error("Нужен флаг --evaluate-test")
     save(out / "config.json", cfg)
     r = study(ds, a.k, a.seed, a.statistics, a.grid_search, a.benchmark, a.k1, a.b)
-    plan = freeze(r)
-    save(out / "frozen.json", plan)
-    if ds.name != "original" and ds.select("test"):
-        save(
-            out / "test.json",
-            heldout(ds, json.loads((out / "frozen.json").read_text()), a.seed),
-        )
+    if a.freeze:
+        if not ds.select("test") or ds.name == "original":
+            parser.error("Нет отложенной выборки")
+        plan = {
+            **cfg,
+            **freeze(r),
+            "version": ds.meta.get("version"),
+            "metric": "nDCG",
+            "date": r["date"],
+            "comparisons": [["base", "preprocessing"]]
+            + ([["fixed_11", "tuning_11"], ["base", "joint"]] if a.grid_search else []),
+        }
+        save(out / "frozen.json", dict(**plan, seal=seal(plan)))
     tabulate(out / "summary.csv", r["rows"])
     tabulate(
         out / "per_query.csv",

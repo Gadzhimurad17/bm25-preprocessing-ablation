@@ -1,3 +1,4 @@
+import { research } from "./research.js";
 import { charts } from "./charts.js";
 const $ = (s) => document.querySelector(s);
 const esc = (v) =>
@@ -20,6 +21,9 @@ const names = [
   "Параметры BM25",
   "Датасет",
   "Методология",
+  "Устойчивость и Recall",
+  "Итоговая оценка",
+  "Демонстрация",
 ];
 const icons = [
   "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -33,6 +37,7 @@ const icons = [
   "M3 4h18v16H3z M3 10h18M3 15h18M10 4v16",
   "M5 3h14v18H5z M8 8h8M8 12h8M8 16h5",
 ];
+icons.push(icons[4], icons[9], "M5 3v18l15-9z");
 const factors = ["Регистр", "Леммы", "Стоп-слова", "Токенизация"];
 const metrics = ["nDCG", "MRR", "Recall", "Precision", "MAP", "F1", "HitRate"];
 const panel = $("#panel");
@@ -115,7 +120,13 @@ async function load() {
   r = null;
   panel.innerHTML = "";
   $("#status").textContent = "Загрузка…";
-  const data = await request("experiments/" + $("#dataset").value);
+  let data;
+  try {
+    data = await request("experiments/" + $("#dataset").value);
+  } catch (e) {
+    if (t === ticket) err(e);
+    return;
+  }
   if (t !== ticket) return;
   r = data;
   mask = r.best;
@@ -131,12 +142,34 @@ function show(i) {
   document
     .querySelectorAll("nav button")
     .forEach((b, j) => b.classList.toggle("active", j === i));
+  if (i === 10) {
+    const v = ticket;
+    panel.innerHTML = "Загрузка…";
+    request("research")
+      .then((data) => {
+        if (ticket === v)
+          research(panel, data, r.dataset, { box, esc, table, f });
+      })
+      .catch(err);
+    return;
+  }
+  if (i === 11) {
+    finalPage(ticket).catch(err);
+    return;
+  }
+  if (i === 12) {
+    demo().catch(err);
+    return;
+  }
   if (i >= 1 && i <= 3) return lab();
   const top = r.rows[r.best],
     factor = r.effects.slice(0, 4).sort((a, b) => b.mean - a.mean)[0];
   const info =
     '<div class="row">' +
     chips([
+      r.dataset === "miracl_ru"
+        ? "MIRACL RU · подвыборка"
+        : "Синтетическая коллекция",
       r.count + " док.",
       r.queries.length + " запросов",
       r.rows.length + " масок",
@@ -145,18 +178,25 @@ function show(i) {
     ]) +
     "</div>";
   const cards = [
-    ...metrics
-      .slice(0, 3)
-      .map((m) => [
-        "Лучший " + m + "@5",
-        f(Math.max(...r.rows.map((x) => x[m]))),
-      ]),
+    ...metrics.slice(0, 3).map((m) => [
+      "Лучший " + m + "@5",
+      f(Math.max(...r.rows.map((x) => x[m]))) +
+        "<small>Маски " +
+        r.rows
+          .filter(
+            (x) =>
+              Math.abs(x[m] - Math.max(...r.rows.map((y) => y[m]))) < 1e-12,
+          )
+          .map((x) => x.mask)
+          .join(", ") +
+        "</small>",
+    ]),
     ["Прирост nDCG@5", delta(top.delta)],
-    ["Главный фактор", esc(factor.name)],
+    ["Наибольший эффект", esc(factor.name)],
     ["Поиск · маска " + r.best, f(top.ms) + " мс"],
   ];
   const method = box(
-    "Как читать результаты",
+    "Главный результат исследования",
     "<p>Сравниваем 16 масок при k₁ = " +
       r.k1 +
       " и b = " +
@@ -169,7 +209,19 @@ function show(i) {
       esc(factor.name) +
       "» (" +
       delta(factor.mean) +
-      ").</p>Коллекция учебная. Результаты зависят от разметки и пунктуации. Баллы разных индексов напрямую несопоставимы.",
+      ").</p><small>" +
+      (factor.ci
+        ? "95% интервал [" +
+          factor.ci.map(f).join(", ") +
+          "] · p Холма " +
+          f(factor.holm)
+        : "Без оценки неопределённости") +
+      "</small><h3>Ограничения исследования</h3>" +
+      (r.dataset === "miracl_ru"
+        ? "Сокращённый пул MIRACL, показатели не сопоставимы с полным корпусом."
+        : r.dataset === "extended_v2"
+          ? "Оценки ИИ без независимой экспертизы. Итоговая оценка открывается отдельно."
+          : "Учебная разметка. Пунктуация и структура текстов влияют на результат."),
   );
   const plots =
     '<div class="row"><label>Метрика диаграмм <select id="metric">' +
@@ -186,8 +238,8 @@ function show(i) {
         )
         .join("") +
       "</div>" +
-      plots +
-      method;
+      method +
+      plots;
   if (i === 4)
     panel.innerHTML =
       box(
@@ -307,33 +359,6 @@ function show(i) {
         "Оценка",
         "nDCG учитывает порядок и степень релевантности. MRR — обратную позицию первого ответа, Recall — охват, Precision — точность. Интервалы получены парным бутстрепом. Единица выборки — группа запросов. Порог для бинарных метрик — 1.",
       );
-  if (i === 0 && r.heldout) {
-    const labels = {
-      base: "База",
-      preprocessing: "Предобработка",
-      fixed_11: "Маска 11",
-      tuning_11: "Параметры при 11",
-      joint: "Совместный выбор",
-    };
-    panel.insertAdjacentHTML(
-      "beforeend",
-      box(
-        "Отложенная выборка · " + r.heldout.count + " запросов",
-        table(
-          ["Проверка", "Маска", "k₁", "b", "nDCG@5", "MRR@5", "Recall@5"],
-          Object.entries(r.heldout.scores).map(([key, x]) => [
-            esc(labels[key] || key),
-            x.mask,
-            x.k1,
-            x.b,
-            f(x.nDCG),
-            f(x.MRR),
-            f(x.Recall),
-          ]),
-        ),
-      ),
-    );
-  }
   if ($("#metric")) {
     const draw = () => charts($("#charts"), r, metric, i);
     $("#metric").onchange = (e) => {
@@ -343,6 +368,11 @@ function show(i) {
     draw();
   }
   if (i === 4) results();
+  panel.querySelectorAll("h2,p,th,small,article").forEach((el) => {
+    for (const child of el.childNodes)
+      if (child.nodeType === 3)
+        child.textContent = child.textContent.replaceAll("@5", "@" + r.k);
+  });
   panel.querySelectorAll("[data-query]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -479,7 +509,7 @@ function read(id) {
   if (p.stemming) p.mask &= 13;
   return p;
 }
-function renderHit(h, i, algo) {
+function renderHit(h, i, algo, k1) {
   const chars = Array.from(h.text);
   let from = 0,
     text = "";
@@ -507,7 +537,7 @@ function renderHit(h, i, algo) {
     esc(h.title) +
     "</h3>" +
     text +
-    "<details><summary>Почему найден этот документ?</summary>" +
+    "<details><summary>Как рассчитан балл</summary>" +
     (algo === "BM25"
       ? "<p>Длина " +
         x.length +
@@ -518,15 +548,46 @@ function renderHit(h, i, algo) {
         "</p>"
       : "") +
     table(
-      ["Термин", "TF", "DF", ...(algo === "Boolean" ? [] : ["IDF"]), "Вклад"],
+      [
+        "Термин",
+        "TF",
+        "DF",
+        ...(algo === "Boolean" ? [] : ["IDF"]),
+        ...(algo === "BM25" ? ["Нормировка"] : []),
+        "Вклад",
+      ],
       x.terms.map((t) => [
         esc(t.term),
         t.tf,
         t.df,
         ...(algo === "Boolean" ? [] : [f(t.idf)]),
+        ...(algo === "BM25" ? [f(x.norm)] : []),
         f(t.value),
       ]),
     ) +
+    (algo === "BM25"
+      ? "<p>IDF × TF × (k₁ + 1) / (TF + нормировка)</p>" +
+        x.terms
+          .map(
+            (t) =>
+              "<p>" +
+              esc(t.term) +
+              " · " +
+              f(t.idf) +
+              " × " +
+              t.tf +
+              " × (" +
+              k1 +
+              " + 1) / (" +
+              t.tf +
+              " + " +
+              f(x.norm) +
+              ") = " +
+              f(t.value) +
+              "</p>",
+          )
+          .join("")
+      : "") +
     "Σ = " +
     x.score +
     "</details></article>"
@@ -535,6 +596,18 @@ function renderHit(h, i, algo) {
 function ranking(data, p) {
   return (
     "<div><p>" +
+    esc(p.q) +
+    " · маска " +
+    p.mask +
+    " · " +
+    esc(p.algorithm) +
+    " · найдено " +
+    data.total +
+    "</p>" +
+    pipeline(data.steps, p) +
+    "<p>Вне индекса " +
+    chips(data.unknown) +
+    "</p><p>" +
     chips(data.tokens) +
     " · " +
     f(data.ms) +
@@ -543,11 +616,33 @@ function ranking(data, p) {
       ? "<p>" +
         metrics
           .slice(0, 4)
-          .map((m) => m + "@" + p.k + " " + f(data.metrics[m]))
+          .map(
+            (m) =>
+              (m === "MRR" ? "RR" : m) + "@" + p.k + " " + f(data.metrics[m]),
+          )
           .join(" · ") +
         "</p>"
-      : "<p>Запрос без разметки</p>") +
-    (data.results.map((h, i) => renderHit(h, i, p.algorithm)).join("") ||
+      : "<p>Для данного запроса отсутствует эталонная разметка. Доступна поисковая выдача без оценки качества</p>") +
+    (data.missed.length
+      ? "<details><summary>Пропущено " +
+        data.missed.length +
+        "</summary>" +
+        data.missed
+          .map(
+            (h) =>
+              "<p>" +
+              esc(h.id) +
+              " " +
+              esc(h.title) +
+              " · " +
+              esc(h.reason) +
+              "</p>",
+          )
+          .join("") +
+        "</details>"
+      : "") +
+    contributions(data.results) +
+    (data.results.map((h, i) => renderHit(h, i, p.algorithm, p.k1)).join("") ||
       "Нет совпадений") +
     "</div>"
   );
@@ -635,7 +730,7 @@ function lab() {
             esc(s["исходный"]) +
             "</p>" +
             Object.keys(s)
-              .filter((key) => !["исходный", "spans"].includes(key))
+              .filter((key) => active(key, b))
               .map(
                 (x) =>
                   "<p>" +
@@ -705,3 +800,248 @@ function lab() {
   run();
 }
 load().catch(err);
+
+function active(key, p) {
+  if (["исходный", "spans"].includes(key)) return false;
+  if (key === "регистр и ё") return p.mask & 1 || p.normalize_yo;
+  if (["удалено", "после фильтрации"].includes(key)) return p.mask & 4;
+  return true;
+}
+function pipeline(steps, p) {
+  return (
+    "<details><summary>Обработка запроса</summary>" +
+    Object.entries(steps)
+      .filter(([key]) => active(key, p))
+      .map(
+        ([k, v]) =>
+          "<p>" +
+          (k === "tokens" ? "Итог" : esc(k)) +
+          " · " +
+          chips(v) +
+          "</p>",
+      )
+      .join("") +
+    "</details>"
+  );
+}
+function contributions(results) {
+  if (results.length < 2) return "";
+  const terms = results.map((x) => x.explain.terms);
+  const words = [...new Set(terms.flat().map((x) => x.term))];
+  return (
+    "<details><summary>Сравнить вклады документов</summary>" +
+    table(
+      ["Термин", ...results.map((x) => esc(x.id))],
+      words.map((w) => [
+        esc(w),
+        ...terms.map((ts) => f(ts.find((t) => t.term === w)?.value ?? 0)),
+      ]),
+    ) +
+    "</details>"
+  );
+}
+async function finalPage(t) {
+  panel.innerHTML = "Загрузка…";
+  const data = await request("experiments/" + r.dataset + "/final");
+  if (t !== ticket) return;
+  if (!data) {
+    panel.innerHTML = box(
+      "Нет итоговой оценки",
+      "Для выбранной коллекции нет сохранённого отложенного прогона.",
+    );
+    return;
+  }
+  const labels = {
+    base: "База",
+    fixed_11: "Маска 11",
+    preprocessing: "Предобработка",
+    joint: "Совместный выбор",
+    tuning_11: "Подбор при 11",
+  };
+  const dev = (x) =>
+    [...r.rows.map((row) => ({ ...row, k1: r.k1, b: r.b })), ...r.grid].find(
+      (z) => z.mask === x.mask && z.k1 === x.k1 && z.b === x.b,
+    );
+  panel.innerHTML =
+    box(
+      "Отложенные запросы · " + data.count,
+      "<p>Модель зафиксирована на этапе разработки. Повторное изучение этой выборки не является независимой проверкой.</p>" +
+        table(
+          [
+            "План",
+            "Маска",
+            "k₁",
+            "b",
+            "Разработка",
+            "Итог nDCG@" + r.k,
+            "MRR",
+            "Recall",
+          ],
+          Object.entries(data.scores).map(([key, x]) => [
+            esc(labels[key]),
+            x.mask,
+            x.k1,
+            x.b,
+            f(dev(x)?.nDCG),
+            f(x.nDCG),
+            f(x.MRR),
+            f(x.Recall),
+          ]),
+        ),
+    ) +
+    box(
+      "Парные сравнения",
+      table(
+        ["Сравнение", "Δ nDCG", "95% интервал", "p Холма"],
+        data.tests.map((x) => [
+          labels[x.a] + " → " + labels[x.b],
+          delta(x.mean),
+          x.ci.map(f).join(" … "),
+          f(x.holm),
+        ]),
+      ),
+    ) +
+    '<div id="hold"></div>';
+  charts($("#hold"), r, "nDCG", 11, { data, dev, labels });
+}
+let example = 0;
+const examples = [
+  [
+    "Регистр",
+    "кэш в памяти",
+    6,
+    7,
+    "Сравните написание первого слова с началом документа.",
+  ],
+  [
+    "Лемматизация",
+    "нагрузка на сервер",
+    5,
+    7,
+    "Словоформы приводятся к общей лемме.",
+  ],
+  ["Стоп-слова", "кэш в памяти", 0, 4, "Удаление предлога убирает совпадение."],
+  [
+    "Токенизация",
+    "нагрузка на сервер",
+    4,
+    12,
+    "Граница слова отделяется от точки.",
+  ],
+  [
+    "Ухудшение",
+    "поиск в массиве",
+    9,
+    11,
+    "Дополнительные совпадения меняют порядок.",
+  ],
+  ["Вклад терминов", "вершины графа", 0, 11, "Разверните расчёт документа 22."],
+  [
+    "Предел полноты",
+    "очередь",
+    9,
+    11,
+    "Без общих токенов часть положительных документов недоступна.",
+    "extended",
+  ],
+  [
+    "Шаблон карточек",
+    "очередь",
+    1,
+    1,
+    "Слева исходные тексты, справа удалено только двоеточие после заголовка. В лаборатории доступна исходная сторона.",
+    "extended",
+  ],
+  [
+    "TF-IDF и BM25",
+    "ранжирование документов BM25",
+    11,
+    11,
+    "Одинаковые токены взвешиваются двумя способами.",
+  ],
+  [
+    "Выбор по development",
+    "Как работает двоичный поиск?",
+    0,
+    15,
+    "Это единичный пример. Общие результаты доступны в разделе итоговой оценки.",
+    "extended_v2",
+  ],
+];
+async function demo() {
+  const t = ++ticket;
+  const [title, text, x, y, note, dataset = "original"] = examples[example];
+  const params = {
+    dataset,
+    q: text,
+    k: 5,
+    k1: 1.5,
+    b: 0.75,
+    algorithm: "BM25",
+  };
+  const a = {
+      ...params,
+      mask: x,
+      algorithm: example === 8 ? "TF-IDF" : "BM25",
+    },
+    b = { ...params, mask: y };
+  panel.innerHTML =
+    box(
+      example + 1 + " / 10 · " + title,
+      "<p>" +
+        esc(dataset) +
+        " · " +
+        esc(note) +
+        '</p><div class="row">' +
+        [
+          "Предыдущий пример",
+          "Следующий пример",
+          "Повторить эксперимент",
+          "Открыть в лаборатории",
+          "На весь экран",
+        ]
+          .map((n, i) => btn(n, 'data-demo="' + i + '"'))
+          .join("") +
+        "</div>",
+    ) + '<div id="demoOut">Расчёт…</div>';
+  panel.querySelectorAll("[data-demo]").forEach(
+    (button, i) =>
+      (button.onclick = async () => {
+        try {
+          if (i === 4) {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await document.documentElement.requestFullscreen();
+            return;
+          }
+          if (i === 3) {
+            $("#dataset").value = dataset;
+            page = 1;
+            await load();
+            q = text;
+            mask = y;
+            show(1);
+            return;
+          }
+          example =
+            (example + (i === 0 ? -1 : i === 1 ? 1 : 0) + examples.length) %
+            examples.length;
+          await demo();
+        } catch (e) {
+          err(e);
+        }
+      }),
+  );
+  const [left, right] =
+    example === 7 ? await request("colon") : await request("compare", { a, b });
+  if (t !== ticket) return;
+  $("#demoOut").innerHTML =
+    box(
+      "Δ nDCG@5 · " + delta(right.metrics.nDCG - left.metrics.nDCG),
+      esc(text),
+    ) +
+    positions(left, right) +
+    '<div class="grid">' +
+    ranking(left, a) +
+    ranking(right, b) +
+    "</div>";
+}

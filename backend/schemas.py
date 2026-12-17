@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-Name = Literal["original", "extended", "external"]
+Name = Literal["original", "extended", "external", "extended_v2", "miracl_ru"]
 
 
 class Params(BaseModel):

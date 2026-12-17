@@ -1,36 +1,113 @@
 import json
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlsplit
-from .repository import ROOT
-from .service import SearchService
+from dataclasses import asdict
+from functools import lru_cache
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from experiments.study import study
+from ml.preprocessing import Config
+
+from .repository import ROOT, dataset
+from .schemas import Name, Pair, Params
+from .service import SearchService, preprocess, search
+
+app = FastAPI(title="BM25 Lab")
+legacy = SearchService()
 
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        url = urlsplit(self.path)
-        if url.path == '/':
-            body = (ROOT / 'frontend/index.html').read_bytes()
-            mime = 'text/html'
-        else:
-            if url.path == '/api/report':
-                data = service.report
-            elif url.path == '/api/search':
-                args = parse_qs(url.query)
-                try:
-                    data = service.search(args['q'][0], int(args['mask'][0]))
-                except (ValueError, KeyError):
-                    return self.send_error(400)
-            else:
-                return self.send_error(404)
-            body = json.dumps(data).encode()
-            mime = 'application/json'
-        self.send_response(200)
-        self.send_header('Content-Type', mime + '; charset=utf-8')
-        self.send_header('Content-Length', str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+@app.exception_handler(ValueError)
+async def invalid(request, exc):
+    return JSONResponse({"detail": str(exc)}, 422)
 
 
-if __name__ == '__main__':
-    service = SearchService()
-    ThreadingHTTPServer(('127.0.0.1', 8000), Handler).serve_forever()
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/api/configurations")
+def configurations():
+    return [asdict(Config.from_mask(i)) for i in range(16)]
+
+
+@app.get("/api/datasets")
+def datasets():
+    return [
+        dict(
+            name=n,
+            count=len(dataset(n).docs),
+            queries=len(dataset(n).queries),
+            meta=dataset(n).meta,
+        )
+        for n in ["original", "extended", "external"]
+    ]
+
+
+@app.get("/api/report")
+def report():
+    return legacy.report
+
+
+@app.get("/api/search")
+def find(
+    q: str = Query(min_length=1, max_length=300, pattern=r"\S"),
+    mask: int = Query(ge=0, le=15),
+    dataset: Name = "original",
+    k: int = Query(5, ge=1, le=20),
+    k1: float = Query(1.5, gt=0, le=10),
+    b: float = Query(0.75, ge=0, le=1),
+):
+    return search(Params(q=q, mask=mask, dataset=dataset, k=k, k1=k1, b=b))
+
+
+app.post("/api/explain")(search)
+app.post("/api/preprocess")(preprocess)
+
+
+@app.post("/api/compare")
+def compare(pair: Pair):
+    if (pair.a.q, pair.a.dataset, pair.a.k) != (pair.b.q, pair.b.dataset, pair.b.k):
+        raise ValueError("Нужен общий запрос, корпус и K")
+    return [search(pair.a), search(pair.b)]
+
+
+@lru_cache(3)
+def saved(name):
+    ds = dataset(name)
+    path = ROOT / "results" / name / "report.json"
+    if not path.exists():
+        return study(ds, stats=True)
+    r = json.loads(path.read_text("utf8"))
+    if ds.checksum != r["checksum"]:
+        raise HTTPException(409, "Изменился корпус. Пересчитайте отчёт.")
+    return r
+
+
+@app.get("/api/experiments/{name}")
+def experiment(name: Name):
+    return saved(name)
+
+
+@app.get("/api/experiments/{name}/export")
+def export(name: Name):
+    saved(name)
+    path = ROOT / "results" / name / "summary.csv"
+    if not path.exists():
+        raise HTTPException(404, "Нет сохранённой таблицы")
+    return FileResponse(path, filename=name + ".csv")
+
+
+@app.get("/api/experiments/{name}/{section}")
+def subset(name: Name, section: str):
+    if section not in ("errors", "effects", "interactions"):
+        raise HTTPException(404)
+    return saved(name)[section]
+
+
+app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True))
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)

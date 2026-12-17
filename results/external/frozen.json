@@ -1,0 +1,1 @@
+{"checksum": "53f724ec76c9de89b3bfd5e3a5a7d04598e10d62378cad89cb6cf6380f899d5e", "k": 5, "runs": {"base": {"mask": 0, "k1": 1.5, "b": 0.75}, "preprocessing": {"mask": 11, "k1": 1.5, "b": 0.75}, "tuning_11": {"mask": 11, "k1": 0.5, "b": 0.25}, "fixed_11": {"mask": 11, "k1": 1.5, "b": 0.75}, "joint": {"mask": 11, "k1": 0.5, "b": 0.25}}}
